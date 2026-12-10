@@ -1,124 +1,1154 @@
 
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Made For Bounce — Cotonou, août 2027</title>
-<meta name="description" content="Made For Bounce, le rendez-vous d’été international de Cotonou. Musique, gastronomie, entrepreneuriat et lifestyle. Première édition en août 2027.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#111522">
+<title>Made For Bounce | Cotonou 2027</title>
+<meta name="description" content="Made For Bounce, le rendez-vous d'été international de Cotonou. Août 2027.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
 <style>
-:root{--blue:#243eeb;--ivory:#f3ebdd;--night:#111522;--orange:#ff5b24;--line:rgba(243,235,221,.2);--mut:rgba(243,235,221,.72);--sans:Archivo,Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:145px}body{margin:0;background:var(--night);color:var(--ivory);font:400 16px/1.6 var(--sans);padding-bottom:105px;overflow-x:hidden}a{color:inherit}.w{width:min(1180px,100%);margin:auto;padding:0 clamp(20px,4vw,48px)}
-.sun{display:inline-block;color:var(--orange);font-size:.8em;animation:spin 25s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.gate{position:fixed;inset:0;z-index:30;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;transition:transform .8s cubic-bezier(.7,0,.2,1)}.gate.out{transform:translateY(-105%)}.gate .sun{font-size:clamp(100px,20vw,190px);line-height:1}.g1{font-weight:700}.g2{font-size:clamp(48px,11vw,120px);font-weight:900;line-height:.88;text-transform:uppercase;margin:8px 0 30px;letter-spacing:-.04em}.gbtn{background:var(--ivory);color:var(--night);border:0;padding:17px 30px;font:800 17px var(--sans);cursor:pointer;border-radius:2px}.gbtn:hover{background:var(--orange)}.glink{margin-top:16px;background:none;border:0;color:var(--ivory);text-decoration:underline;font:inherit;cursor:pointer}
-.nav{position:sticky;top:0;z-index:10;background:var(--night);border-bottom:1px solid var(--line)}.navtop{height:62px;display:flex;align-items:center;justify-content:space-between}.logo{font-weight:900;text-decoration:none;text-transform:uppercase;letter-spacing:.03em}.navlinks{display:flex;gap:26px;list-style:none;margin:0;padding:0}.navlinks a{text-decoration:none;color:var(--mut);font-size:14px}.navlinks a:hover{color:white}
-.pin{background:var(--orange);color:var(--night)}.pin .w{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding-top:10px;padding-bottom:10px}.pd{font-weight:900;text-transform:uppercase;font-size:20px;line-height:1.1}.tk{font-size:12px;font-weight:700}.count{display:flex;justify-content:center;gap:clamp(12px,3vw,42px);margin:0;padding:0;list-style:none;text-align:center}.count b{display:block;font-size:clamp(30px,5vw,62px);line-height:1;font-variant-numeric:tabular-nums}.count span{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
-.music-jump{border:2px solid var(--night);background:transparent;color:var(--night);padding:10px 14px;font:800 13px var(--sans);cursor:pointer}.music-jump:hover{background:var(--night);color:var(--ivory)}
-.hero{background:var(--blue);padding:clamp(55px,9vh,105px) 0 50px}.meta{display:flex;gap:8px 28px;flex-wrap:wrap;font-weight:700;font-size:14px;margin-bottom:32px}h1{font-size:clamp(54px,13.5vw,178px);line-height:.86;letter-spacing:-.055em;text-transform:uppercase;font-weight:900;margin:0}.lead{font:clamp(30px,4.5vw,56px)/1.08 var(--serif);max-width:22ch;margin:28px 0 0}.lead em{color:var(--orange)}.sub{max-width:58ch;font-size:17px;margin:18px 0 0}.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:2px solid var(--ivory);font-weight:800;text-decoration:none}.btn.main{background:var(--ivory);color:var(--night)}.btn:hover{background:var(--orange);border-color:var(--orange);color:var(--night)}.big{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;background:var(--ivory);color:var(--night)}.big div{padding:24px 10px;text-align:center;border-right:2px solid var(--night)}.big div:last-child{background:var(--orange);border:0}.big b{display:block;font-size:clamp(45px,10vw,125px);line-height:1;font-weight:900;font-variant-numeric:tabular-nums}.big span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}.tix{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--night);padding:18px 22px}.tix p{margin:0;font:30px var(--serif)}
-.mq{overflow:hidden;white-space:nowrap;background:var(--ivory);color:var(--night);padding:14px 0}.mq div{display:inline-block;animation:marquee 35s linear infinite}.mq span{font-size:clamp(20px,3vw,32px);font-weight:900;text-transform:uppercase}.mq span:after{content:" • ";color:var(--orange);padding:0 20px}@keyframes marquee{to{transform:translateX(-50%)}}
-section{padding:clamp(70px,11vh,130px) 0}.light{background:var(--ivory);color:var(--night)}.cols{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,90px)}h2{font:clamp(40px,5.5vw,72px)/1.03 var(--serif);margin:0}h2 em{font-style:italic}.mut{color:rgba(17,21,34,.65)}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:2px solid var(--night);padding-top:22px;margin-top:34px}.facts dt{font-size:13px;color:rgba(17,21,34,.65)}.facts dd{margin:5px 0 0;font-size:18px;font-weight:800;line-height:1.25}
-.uni{display:grid;grid-template-columns:repeat(2,1fr)}.u{min-height:310px;padding:clamp(28px,4vw,55px);display:flex;flex-direction:column;justify-content:space-between}.u h3{font-size:clamp(38px,5vw,70px);line-height:.92;text-transform:uppercase;font-weight:900;margin:0}.u p{max-width:40ch;margin:25px 0 0}.u:nth-child(1){background:var(--orange);color:var(--night)}.u:nth-child(2){background:var(--ivory);color:var(--night)}.u:nth-child(3){background:var(--blue)}.u:nth-child(4){background:var(--night);outline:2px solid var(--ivory);outline-offset:-2px}.u:nth-child(4) h3{color:var(--orange)}
-.story{font-size:clamp(17px,2vw,22px)}.quote{font:italic clamp(30px,4vw,48px)/1.1 var(--serif);border-left:4px solid var(--orange);padding-left:20px;margin:1.3em 0}.sign{border-top:1px solid var(--line);margin-top:32px;padding-top:18px}.sign b{display:block;font-size:20px}.path{list-style:none;padding:0;margin:65px 0 0;border-top:1px solid var(--line)}.path li{display:grid;grid-template-columns:3fr 9fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}.path li:last-child b{color:var(--orange)}
-.blue{background:var(--blue)}.plist{list-style:none;padding:0;margin:28px 0}.plist li{padding:15px 0;border-top:1px solid var(--line);font-weight:700}.plist li:last-child{border-bottom:1px solid var(--line)}.name{font:clamp(44px,6vw,88px)/1 var(--serif);margin:0}.links{list-style:none;padding:0;margin:0}.links a{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;padding:18px 0;border-top:2px solid var(--night);text-decoration:none}.links li:last-child a{border-bottom:2px solid var(--night)}.links a:hover{color:var(--blue);padding-left:8px}.links span{text-align:right;overflow-wrap:anywhere;font-size:14px}.ic{width:23px;height:23px;fill:currentColor}footer{padding:28px 0;color:var(--mut);font-size:13px}footer .w{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#sp{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0));z-index:20;width:min(370px,calc(100% - 24px));height:92px;background:#171b2a;border-radius:12px;overflow:hidden;box-shadow:0 8px 35px #0008}#sp iframe{display:block;width:100%;height:92px;border:0}.music-label{position:fixed;right:18px;bottom:calc(108px + env(safe-area-inset-bottom,0));z-index:19;background:var(--orange);color:var(--night);font-size:11px;font-weight:900;padding:4px 8px;border-radius:3px}
-.rv{opacity:0;transform:translateY(18px);transition:.7s ease}.rv.in{opacity:1;transform:none}
-:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-@media(max-width:800px){html{scroll-padding-top:180px}.navtop{height:54px}.navlinks li:not(:last-child){display:none}.pin .w{grid-template-columns:1fr auto;gap:8px 12px}.count{grid-column:1/-1;grid-row:1;justify-content:space-between}.pi{grid-column:1;grid-row:2}.music-jump{grid-column:2;grid-row:2}.cols{grid-template-columns:1fr;gap:28px}.uni{grid-template-columns:1fr}.u{min-height:260px}.facts{grid-template-columns:1fr}.big{grid-template-columns:repeat(2,1fr);margin-top:40px}.big div:nth-child(2){border-right:0}.big div:nth-child(-n+2){border-bottom:2px solid var(--night)}.big b{font-size:clamp(60px,19vw,110px)}.btn{width:100%}.path li{grid-template-columns:1fr;gap:5px}.links a{grid-template-columns:25px 1fr}.links span{grid-column:2;text-align:left}#sp{width:min(370px,calc(100% - 24px));height:86px}#sp iframe{height:86px}.music-label{bottom:calc(102px + env(safe-area-inset-bottom,0))}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.rv{opacity:1;transform:none}}
+:root {
+  --blue:#243eeb;
+  --ivory:#f3ebdd;
+  --night:#111522;
+  --orange:#ff5b24;
+  --line:rgba(243,235,221,.2);
+  --mut:rgba(243,235,221,.72);
+  --sans:Archivo,Arial,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+}
+
+*{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:100px;
+}
+
+body{
+  margin:0;
+  background:var(--night);
+  color:var(--ivory);
+  font:400 16px/1.6 var(--sans);
+  padding-bottom:20px;
+  overflow-x:hidden;
+}
+
+a{color:inherit}
+
+.w{
+  width:min(1180px,100%);
+  margin:auto;
+  padding:0 clamp(20px,4vw,48px);
+}
+
+.sun{
+  display:inline-block;
+  color:var(--orange);
+  font-size:.8em;
+}
+
+.nav{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:var(--night);
+  border-bottom:1px solid var(--line);
+}
+
+.navtop{
+  height:65px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  font-weight:900;
+  text-decoration:none;
+  text-transform:uppercase;
+  letter-spacing:.03em;
+}
+
+.navlinks{
+  display:flex;
+  gap:26px;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+
+.navlinks a{
+  text-decoration:none;
+  color:var(--mut);
+  font-size:14px;
+}
+
+.navlinks a:hover{color:white}
+
+.pin{
+  background:var(--orange);
+  color:var(--night);
+}
+
+.pin .w{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:20px;
+  padding-top:10px;
+  padding-bottom:10px;
+}
+
+.pd{
+  font-weight:900;
+  text-transform:uppercase;
+  font-size:20px;
+  line-height:1.1;
+}
+
+.tk{
+  font-size:12px;
+  font-weight:700;
+}
+
+.count{
+  display:flex;
+  justify-content:center;
+  gap:clamp(12px,3vw,42px);
+  margin:0;
+  padding:0;
+  list-style:none;
+  text-align:center;
+}
+
+.count b{
+  display:block;
+  font-size:clamp(30px,5vw,62px);
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+
+.count span{
+  font-size:10px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+}
+
+.music-jump{
+  border:2px solid var(--night);
+  background:transparent;
+  color:var(--night);
+  padding:10px 14px;
+  font:800 13px var(--sans);
+  cursor:pointer;
+}
+
+.music-jump:hover{
+  background:var(--night);
+  color:var(--ivory);
+}
+
+.hero{
+  background:var(--blue);
+  padding:clamp(55px,9vh,105px) 0 50px;
+}
+
+.meta{
+  display:flex;
+  gap:8px 28px;
+  flex-wrap:wrap;
+  font-weight:700;
+  font-size:14px;
+  margin-bottom:32px;
+}
+
+h1{
+  font-size:clamp(54px,13.5vw,178px);
+  line-height:.86;
+  letter-spacing:-.055em;
+  text-transform:uppercase;
+  font-weight:900;
+  margin:0;
+}
+
+.lead{
+  font:clamp(30px,4.5vw,56px)/1.08 var(--serif);
+  max-width:22ch;
+  margin:28px 0 0;
+}
+
+.lead em{color:var(--orange)}
+
+.sub{
+  max-width:58ch;
+  font-size:17px;
+  margin:18px 0 0;
+}
+
+.cta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:28px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:52px;
+  padding:0 24px;
+  border:2px solid var(--ivory);
+  font-weight:800;
+  text-decoration:none;
+}
+
+.btn.main{
+  background:var(--ivory);
+  color:var(--night);
+}
+
+.btn:hover{
+  background:var(--orange);
+  border-color:var(--orange);
+  color:var(--night);
+}
+
+.big{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  margin-top:60px;
+  background:var(--ivory);
+  color:var(--night);
+}
+
+.big div{
+  padding:24px 10px;
+  text-align:center;
+  border-right:2px solid var(--night);
+}
+
+.big div:last-child{
+  background:var(--orange);
+  border:0;
+}
+
+.big b{
+  display:block;
+  font-size:clamp(45px,10vw,125px);
+  line-height:1;
+  font-weight:900;
+  font-variant-numeric:tabular-nums;
+}
+
+.big span{
+  font-size:12px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+}
+
+.tix{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  background:var(--night);
+  padding:18px 22px;
+}
+
+.tix p{
+  margin:0;
+  font:30px var(--serif);
+}
+
+.mq{
+  overflow:hidden;
+  white-space:nowrap;
+  background:var(--ivory);
+  color:var(--night);
+  padding:14px 0;
+}
+
+.mq span{
+  font-size:clamp(20px,3vw,32px);
+  font-weight:900;
+  text-transform:uppercase;
+  padding:0 20px;
+}
+
+.mq span:after{
+  content:" • ";
+  color:var(--orange);
+}
+
+section{
+  padding:clamp(70px,11vh,130px) 0;
+}
+
+.light{
+  background:var(--ivory);
+  color:var(--night);
+}
+
+.cols{
+  display:grid;
+  grid-template-columns:5fr 7fr;
+  gap:clamp(30px,6vw,90px);
+}
+
+h2{
+  font:clamp(40px,5.5vw,72px)/1.03 var(--serif);
+  margin:0;
+}
+
+h2 em{font-style:italic}
+
+.mut{color:rgba(17,21,34,.65)}
+
+.facts{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  border-top:2px solid var(--night);
+  padding-top:22px;
+  margin-top:34px;
+}
+
+.facts dt{
+  font-size:13px;
+  color:rgba(17,21,34,.65);
+}
+
+.facts dd{
+  margin:5px 0 0;
+  font-size:18px;
+  font-weight:800;
+  line-height:1.25;
+}
+
+.uni{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+}
+
+.u{
+  min-height:310px;
+  padding:clamp(28px,4vw,55px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.u h3{
+  font-size:clamp(38px,5vw,70px);
+  line-height:.92;
+  text-transform:uppercase;
+  font-weight:900;
+  margin:0;
+}
+
+.u p{
+  max-width:40ch;
+  margin:25px 0 0;
+}
+
+.u:nth-child(1){
+  background:var(--orange);
+  color:var(--night);
+}
+
+.u:nth-child(2){
+  background:var(--ivory);
+  color:var(--night);
+}
+
+.u:nth-child(3){background:var(--blue)}
+
+.u:nth-child(4){
+  background:var(--night);
+  outline:2px solid var(--ivory);
+  outline-offset:-2px;
+}
+
+.u:nth-child(4) h3{color:var(--orange)}
+
+.story{
+  font-size:clamp(17px,2vw,22px);
+}
+
+.quote{
+  font:italic clamp(30px,4vw,48px)/1.1 var(--serif);
+  border-left:4px solid var(--orange);
+  padding-left:20px;
+  margin:1.3em 0;
+}
+
+.sign{
+  border-top:1px solid var(--line);
+  margin-top:32px;
+  padding-top:18px;
+}
+
+.sign b{
+  display:block;
+  font-size:20px;
+}
+
+.path{
+  list-style:none;
+  padding:0;
+  margin:65px 0 0;
+  border-top:1px solid var(--line);
+}
+
+.path li{
+  display:grid;
+  grid-template-columns:3fr 9fr;
+  gap:20px;
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.path li:last-child b{color:var(--orange)}
+
+.blue{background:var(--blue)}
+
+.plist{
+  list-style:none;
+  padding:0;
+  margin:28px 0;
+}
+
+.plist li{
+  padding:15px 0;
+  border-top:1px solid var(--line);
+  font-weight:700;
+}
+
+.plist li:last-child{border-bottom:1px solid var(--line)}
+
+.name{
+  font:clamp(44px,6vw,88px)/1 var(--serif);
+  margin:0;
+}
+
+.links{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+.links a{
+  display:grid;
+  grid-template-columns:28px 1fr auto;
+  gap:14px;
+  align-items:center;
+  padding:18px 0;
+  border-top:2px solid var(--night);
+  text-decoration:none;
+}
+
+.links li:last-child a{border-bottom:2px solid var(--night)}
+
+.links a:hover{
+  color:var(--blue);
+  padding-left:8px;
+}
+
+.links span{
+  text-align:right;
+  overflow-wrap:anywhere;
+  font-size:14px;
+}
+
+footer{
+  padding:28px 0;
+  color:var(--mut);
+  font-size:13px;
+}
+
+footer .w{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+/* Écran d'entrée */
+.entry-gate{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:var(--blue);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:24px;
+  transition:opacity .45s ease,visibility .45s ease;
+}
+
+.entry-gate.hidden{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.entry-inner{max-width:620px}
+
+.entry-mark{
+  font-size:clamp(70px,15vw,130px);
+  line-height:1;
+  color:var(--orange);
+}
+
+.entry-title{
+  font-size:clamp(44px,10vw,92px);
+  line-height:.9;
+  font-weight:900;
+  letter-spacing:-.05em;
+  text-transform:uppercase;
+  margin:16px 0;
+}
+
+.entry-note{
+  font-size:14px;
+  opacity:.85;
+  margin:18px 0 24px;
+}
+
+.entry-button{
+  background:var(--ivory);
+  color:var(--night);
+  border:0;
+  padding:16px 28px;
+  font:800 15px var(--sans);
+  cursor:pointer;
+}
+
+.entry-button:hover{background:var(--orange)}
+
+/* Bouton musique discret */
+.audio-toggle{
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  z-index:20;
+  background:var(--night);
+  color:var(--ivory);
+  border:1px solid var(--line);
+  padding:10px 14px;
+  font:700 12px var(--sans);
+  cursor:pointer;
+}
+
+.audio-toggle:hover{
+  background:var(--orange);
+  color:var(--night);
+}
+
+.rv{
+  opacity:0;
+  transform:translateY(12px);
+  transition:.5s ease;
+}
+
+.rv.in{
+  opacity:1;
+  transform:none;
+}
+
+@media(max-width:800px){
+  html{scroll-padding-top:165px}
+
+  .navtop{height:54px}
+
+  .navlinks li:not(:last-child){display:none}
+
+  .pin .w{
+    grid-template-columns:1fr auto;
+    gap:8px 12px;
+  }
+
+  .count{
+    grid-column:1/-1;
+    grid-row:1;
+    justify-content:space-between;
+  }
+
+  .pi{
+    grid-column:1;
+    grid-row:2;
+  }
+
+  .music-jump{
+    grid-column:2;
+    grid-row:2;
+  }
+
+  .cols{
+    grid-template-columns:1fr;
+    gap:28px;
+  }
+
+  .uni{grid-template-columns:1fr}
+
+  .u{min-height:250px}
+
+  .facts{grid-template-columns:1fr}
+
+  .big{
+    grid-template-columns:repeat(2,1fr);
+    margin-top:40px;
+  }
+
+  .big div:nth-child(2){border-right:0}
+
+  .big div:nth-child(-n+2){
+    border-bottom:2px solid var(--night);
+  }
+
+  .big b{font-size:clamp(60px,19vw,110px)}
+
+  .btn{width:100%}
+
+  .path li{
+    grid-template-columns:1fr;
+    gap:5px;
+  }
+
+  .links a{
+    grid-template-columns:25px 1fr;
+  }
+
+  .links span{
+    grid-column:2;
+    text-align:left;
+  }
+
+  .entry-title{font-size:clamp(42px,12vw,68px)}
+
+  .audio-toggle{
+    right:10px;
+    bottom:10px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation:none!important;
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+
+  .rv{
+    opacity:1;
+    transform:none;
+  }
+}
 </style>
 </head>
-<body>
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Entrée sur Made For Bounce">
-  <div class="sun" aria-hidden="true">✺</div>
-  <p class="g1">Première édition · Cotonou · août 2027</p>
-  <p class="g2">Made for<br>Bounce</p>
-  <button class="gbtn" id="enter">Entrer dans l'univers</button>
-  <button class="glink" id="enterQuiet">Entrer sans musique</button>
-</div>
-<nav class="nav">
-  <div class="w navtop"><a class="logo" href="#top">Made For Bounce</a><ul class="navlinks"><li><a href="#festival">Le festival</a></li><li><a href="#histoire">Notre histoire</a></li><li><a href="#partenaires">Partenaires</a></li><li><a href="#contact">Contact</a></li></ul></div>
-  <div class="pin"><div class="w">
-    <div class="pi"><div class="pd">Août 2027</div><div class="tk">Tickets bientôt disponibles</div></div>
-    <ul class="count" aria-label="Compte à rebours"><li><b data-u="d">--</b><span>jours</span></li><li><b data-u="h">--</b><span>heures</span></li><li><b data-u="m">--</b><span>min</span></li><li><b data-u="s">--</b><span>sec</span></li></ul>
-    <button class="music-jump" id="musicJump" type="button">ÉCOUTER ♫</button>
-  </div></div>
-</nav>
-<header class="hero" id="top"><div class="w">
-  <div class="meta"><span>Première édition</span><span>Cotonou, Bénin</span><span>Août 2027</span></div>
-  <h1>Made for<br>B<span class="sun">✺</span>unce</h1>
-  <p class="lead">Le rendez-vous d’été <em>international</em> de Cotonou.</p>
-  <p class="sub">Musique, gastronomie, entrepreneuriat et lifestyle réunis dans un même village de culture urbaine, avec le standard des grands festivals et l’énergie de chez nous.</p>
-  <div class="cta"><a class="btn main" href="#histoire">Découvrir notre histoire</a><a class="btn" href="#partenaires">Devenir partenaire</a></div>
-  <div class="big" aria-label="Compte à rebours avant août 2027"><div><b data-u="d">--</b><span>jours</span></div><div><b data-u="h">--</b><span>heures</span></div><div><b data-u="m">--</b><span>minutes</span></div><div><b data-u="s">--</b><span>secondes</span></div></div>
-  <div class="tix"><p>Les tickets seront bientôt disponibles.</p><a class="btn" href="https://wa.me/2290148057370?text=Bonjour%2C%20je%20veux%20%C3%AAtre%20pr%C3%A9venu%20de%20l%E2%80%99ouverture%20des%20tickets%20Made%20For%20Bounce." target="_blank" rel="noopener">Être prévenu en premier</a></div>
-</div></header>
-<div class="mq" aria-hidden="true"><div><span>Don’t just spend your summer. Live it.</span><span>Cotonou</span><span>Août 2027</span><span>Made For Bounce</span><span>Don’t just spend your summer. Live it.</span><span>Cotonou</span><span>Août 2027</span><span>Made For Bounce</span></div></div>
-<section class="light" id="festival"><div class="w cols"><h2 class="rv">Un été qui a enfin <em>son adresse.</em></h2><div class="rv">
-  <p>Made For Bounce est un festival annuel pensé comme un village à ciel ouvert. On y vient pour la musique, on y reste pour tout le reste : la table, les rencontres, les marques, les idées, le style.</p>
-  <p>Notre ambition est claire : offrir à Cotonou un grand rendez-vous d’été, crédible à l’échelle internationale, qui garde l’esprit detty summer qui fait vibrer toute l’Afrique de l’Ouest.</p>
-  <p>Le line-up sera dévoilé progressivement, avant l’édition.</p>
-  <dl class="facts"><div><dt>Ville</dt><dd>Cotonou, Bénin</dd></div><div><dt>Édition inaugurale</dt><dd>Août 2027</dd></div><div><dt>Univers</dt><dd>Musique, gastronomie, entrepreneuriat, lifestyle</dd></div></dl>
-</div></div></section>
-<div class="uni"><article class="u rv"><h3>Musique</h3><p>Des scènes, des DJs et des artistes dans l’esprit detty summer, avec une exigence de production internationale. Le cœur battant du festival, du jour jusqu’à la nuit.</p></article><article class="u rv"><h3>Gastronomie</h3><p>Une offre pensée pour se retrouver autour de la table : cuisines d’ici et d’ailleurs, du déjeuner au dernier set.</p></article><article class="u rv"><h3>Entrepreneuriat</h3><p>Un espace de rencontre entre marques, créateurs, institutions et porteurs de projets, au cœur de l’événement et non en marge.</p></article><article class="u rv"><h3>Lifestyle</h3><p>Mode, culture urbaine et expériences à vivre entre amis, avec l’énergie des étés qui comptent.</p></article></div>
-<section id="histoire"><div class="w cols"><div class="rv"><h2>Notre <em>histoire.</em></h2><div class="sign"><b>Mikael Fico</b><span class="mut">Co-fondateur de Made For Bounce</span></div></div><div class="story rv">
-  <p>J’ai toujours eu l’envie de bâtir. Enfant déjà, je cherchais à monter des projets et à entraîner les autres derrière une idée. Plusieurs projets plus tard, une conviction est restée : ce qui compte, c’est de transformer une idée en quelque chose qui existe, qui dure et qui rassemble.</p>
-  <p>Cotonou vibre de musique, de saveurs, de créativité et d’ambition. Notre idée est de lui offrir un rendez-vous d’été annuel, avec le standard des grands festivals internationaux et l’âme de chez nous.</p>
-  <p class="quote">Don’t just spend your summer. Live it.</p><p>Chaque détail, de l’identité visuelle aux partenariats, est construit avec la même exigence : crédible pour les marques et les institutions, irrésistible pour le public.</p>
-</div></div><div class="w"><ol class="path rv"><li><b>Identité</b><span>Logo, charte et univers visuel officiels de la première édition.</span></li><li><b>Teasers</b><span>Dévoilement progressif, avec la série « Guess Who ».</span></li><li><b>Fin juin 2027</b><span>Annonce du line-up.</span></li><li><b>Août 2027</b><span>Première édition de Made For Bounce, à Cotonou.</span></li></ol></div></section>
-<section class="blue" id="partenaires"><div class="w cols"><h2 class="rv">Associez votre marque à la <em>première édition.</em></h2><div class="rv"><p>Made For Bounce se construit avec ceux qui partagent la même ambition : faire de Cotonou une destination d’été. Nous construisons chaque partenariat sur mesure, avec une vraie place dans l’expérience.</p><ul class="plist"><li>Partenaires institutionnels</li><li>Marques et sponsors</li><li>Créateurs et exposants</li><li>Médias et diffuseurs</li></ul><div class="cta"><a class="btn main" href="mailto:Mikaelfico85@gmail.com?subject=Partenariat%20Made%20For%20Bounce">Écrire à l’équipe</a><a class="btn" href="https://wa.me/2290148057370" target="_blank" rel="noopener">WhatsApp</a></div></div></div></section>
-<section class="light" id="contact"><div class="w cols"><div class="rv"><p class="name">Mikael Fico</p><p class="mut">Co-fondateur de Made For Bounce</p></div><ul class="links rv">
-  <li><a href="mailto:Mikaelfico85@gmail.com"><span>✉</span><b>Email</b><span>Mikaelfico85@gmail.com</span></a></li>
-  <li><a href="https://wa.me/2290148057370" target="_blank" rel="noopener"><span>◉</span><b>WhatsApp</b><span>01 48 05 73 70</span></a></li>
-  <li><a href="https://www.instagram.com/st_mikael_fico_05" target="_blank" rel="noopener"><span>◎</span><b>Instagram</b><span>@st_mikael_fico_05</span></a></li>
-  <li><a href="https://www.facebook.com/share/1E2TgzZPQh/" target="_blank" rel="noopener"><span>f</span><b>Facebook</b><span>Mikael Fico</span></a></li>
-  <li><a href="https://x.com/FicoMikael22573" target="_blank" rel="noopener"><span>𝕏</span><b>X</b><span>@FicoMikael22573</span></a></li>
-</ul></div></section>
-<footer><div class="w"><span>© 2026 Made For Bounce. Cotonou, Bénin.</span><span>Première édition · Août 2027</span></div></footer>
 
-<div class="music-label">BANDE-SON DU FESTIVAL</div>
-<div id="sp" aria-label="Lecteur Spotify Made For Bounce">
-  <iframe title="Écouter l’album sur Spotify" src="https://open.spotify.com/embed/album/0Uq4u4UvnkLtofhMy4TOwe?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="eager"></iframe>
+<body>
+
+<!-- ÉCRAN D'ENTRÉE -->
+<div class="entry-gate" id="entryGate">
+  <div class="entry-inner">
+    <div class="entry-mark">✺</div>
+    <p class="tk">COTONOU · AOÛT 2027</p>
+    <h2 class="entry-title">Made For<br>Bounce</h2>
+    <p class="entry-note">
+      Entre dans l'univers Made For Bounce.
+    </p>
+    <button class="entry-button" id="enterSite">
+      ENTRER DANS L’UNIVERS ↗
+    </button>
+  </div>
 </div>
+
+<!-- MUSIQUE -->
+<audio id="festivalAudio" preload="auto" loop playsinline>
+  <source src="assets/afrobeat.mp3" type="audio/mpeg">
+</audio>
+
+<button class="audio-toggle" id="audioToggle">
+  ♫ PAUSE
+</button>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="w navtop">
+    <a class="logo" href="#top">Made For Bounce</a>
+
+    <ul class="navlinks">
+      <li><a href="#festival">Le festival</a></li>
+      <li><a href="#histoire">Notre histoire</a></li>
+      <li><a href="#partenaires">Partenaires</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <div class="pin">
+    <div class="w">
+
+      <div class="pi">
+        <div class="pd">Août 2027</div>
+        <div class="tk">Tickets bientôt disponibles</div>
+      </div>
+
+      <ul class="count">
+        <li><b data-u="d">--</b><span>jours</span></li>
+        <li><b data-u="h">--</b><span>heures</span></li>
+        <li><b data-u="m">--</b><span>min</span></li>
+        <li><b data-u="s">--</b><span>sec</span></li>
+      </ul>
+
+      <button class="music-jump" id="musicJump">
+        ÉCOUTER ♫
+      </button>
+
+    </div>
+  </div>
+</nav>
+
+<!-- ACCUEIL -->
+<header class="hero" id="top">
+  <div class="w">
+
+    <div class="meta">
+      <span>Première édition</span>
+      <span>Cotonou, Bénin</span>
+      <span>Août 2027</span>
+    </div>
+
+    <h1>Made for<br>B<span class="sun">✺</span>unce</h1>
+
+    <p class="lead">
+      Le rendez-vous d’été <em>international</em> de Cotonou.
+    </p>
+
+    <p class="sub">
+      Musique, gastronomie, entrepreneuriat et lifestyle réunis
+      dans un même village de culture urbaine, avec le standard
+      des grands festivals et l’énergie de chez nous.
+    </p>
+
+    <div class="cta">
+      <a class="btn main" href="#histoire">Découvrir notre histoire</a>
+      <a class="btn" href="#partenaires">Devenir partenaire</a>
+    </div>
+
+    <div class="big">
+      <div><b data-u="d">--</b><span>jours</span></div>
+      <div><b data-u="h">--</b><span>heures</span></div>
+      <div><b data-u="m">--</b><span>minutes</span></div>
+      <div><b data-u="s">--</b><span>secondes</span></div>
+    </div>
+
+    <div class="tix">
+      <p>Les tickets seront bientôt disponibles.</p>
+      <a class="btn" href="https://wa.me/2290148057370?text=Bonjour%2C%20je%20veux%20%C3%AAtre%20pr%C3%A9venu%20de%20l%E2%80%99ouverture%20des%20tickets%20Made%20For%20Bounce." target="_blank" rel="noopener">
+        Être prévenu en premier
+      </a>
+    </div>
+
+  </div>
+</header>
+
+<div class="mq">
+  <span>Don’t just spend your summer. Live it.</span>
+  <span>Cotonou</span>
+  <span>Août 2027</span>
+  <span>Made For Bounce</span>
+</div>
+
+<!-- LE FESTIVAL -->
+<section class="light" id="festival">
+  <div class="w cols">
+
+    <h2 class="rv">
+      Un été qui a enfin <em>son adresse.</em>
+    </h2>
+
+    <div class="rv">
+      <p>
+        Made For Bounce est un festival annuel pensé comme un
+        village à ciel ouvert. On y vient pour la musique, on y
+        reste pour tout le reste : la table, les rencontres,
+        les marques, les idées, le style.
+      </p>
+
+      <p>
+        Notre ambition est claire : offrir à Cotonou un grand
+        rendez-vous d’été, crédible à l’échelle internationale,
+        qui garde l’esprit detty summer qui fait vibrer toute
+        l’Afrique de l’Ouest.
+      </p>
+
+      <p>
+        Le line-up sera dévoilé progressivement, avant l’édition.
+      </p>
+
+      <dl class="facts">
+        <div>
+          <dt>Ville</dt>
+          <dd>Cotonou, Bénin</dd>
+        </div>
+
+        <div>
+          <dt>Édition inaugurale</dt>
+          <dd>Août 2027</dd>
+        </div>
+
+        <div>
+          <dt>Univers</dt>
+          <dd>Musique, gastronomie, entrepreneuriat, lifestyle</dd>
+        </div>
+      </dl>
+    </div>
+
+  </div>
+</section>
+
+<!-- LES UNIVERS -->
+<div class="uni">
+
+  <article class="u rv">
+    <h3>Musique</h3>
+    <p>
+      Des scènes, des DJs et des artistes dans l’esprit detty
+      summer, avec une exigence de production internationale.
+      Le cœur battant du festival, du jour jusqu’à la nuit.
+    </p>
+  </article>
+
+  <article class="u rv">
+    <h3>Gastronomie</h3>
+    <p>
+      Une offre pensée pour se retrouver autour de la table :
+      cuisines d’ici et d’ailleurs, du déjeuner au dernier set.
+    </p>
+  </article>
+
+  <article class="u rv">
+    <h3>Entrepreneuriat</h3>
+    <p>
+      Un espace de rencontre entre marques, créateurs,
+      institutions et porteurs de projets, au cœur de
+      l’événement et non en marge.
+    </p>
+  </article>
+
+  <article class="u rv">
+    <h3>Lifestyle</h3>
+    <p>
+      Mode, culture urbaine et expériences à vivre entre amis,
+      avec l’énergie des étés qui comptent.
+    </p>
+  </article>
+
+</div>
+
+<!-- NOTRE HISTOIRE -->
+<section id="histoire">
+  <div class="w cols">
+
+    <div class="rv">
+      <h2>Notre <em>histoire.</em></h2>
+
+      <div class="sign">
+        <b>Mikael Fico</b>
+        <span class="mut">Co-fondateur de Made For Bounce</span>
+      </div>
+    </div>
+
+    <div class="story rv">
+      <p>
+        J’ai toujours eu l’envie de bâtir. Enfant déjà,
+        je cherchais à monter des projets et à entraîner
+        les autres derrière une idée. Plusieurs projets plus
+        tard, une conviction est restée : ce qui compte,
+        c’est de transformer une idée en quelque chose
+        qui existe, qui dure et qui rassemble.
+      </p>
+
+      <p>
+        Cotonou vibre de musique, de saveurs, de créativité
+        et d’ambition. Notre idée est de lui offrir un
+        rendez-vous d’été annuel, avec le standard des
+        grands festivals internationaux et l’âme de chez nous.
+      </p>
+
+      <p class="quote">
+        Don’t just spend your summer. Live it.
+      </p>
+
+      <p>
+        Chaque détail, de l’identité visuelle aux partenariats,
+        est construit avec la même exigence : crédible pour
+        les marques et les institutions, irrésistible pour le public.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="w">
+    <ol class="path rv">
+      <li>
+        <b>Identité</b>
+        <span>Logo, charte et univers visuel officiels de la première édition.</span>
+      </li>
+
+      <li>
+        <b>Teasers</b>
+        <span>Dévoilement progressif, avec la série « Guess Who ».</span>
+      </li>
+
+      <li>
+        <b>Fin juin 2027</b>
+        <span>Annonce du line-up.</span>
+      </li>
+
+      <li>
+        <b>Août 2027</b>
+        <span>Première édition de Made For Bounce, à Cotonou.</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- PARTENAIRES -->
+<section class="blue" id="partenaires">
+  <div class="w cols">
+
+    <h2 class="rv">
+      Associez votre marque à la <em>première édition.</em>
+    </h2>
+
+    <div class="rv">
+      <p>
+        Made For Bounce se construit avec ceux qui partagent
+        la même ambition : faire de Cotonou une destination
+        d’été. Nous construisons chaque partenariat sur mesure,
+        avec une vraie place dans l’expérience.
+      </p>
+
+      <ul class="plist">
+        <li>Partenaires institutionnels</li>
+        <li>Marques et sponsors</li>
+        <li>Créateurs et exposants</li>
+        <li>Médias et diffuseurs</li>
+      </ul>
+
+      <div class="cta">
+        <a class="btn main" href="mailto:Mikaelfico85@gmail.com?subject=Partenariat%20Made%20For%20Bounce">
+          Écrire à l’équipe
+        </a>
+
+        <a class="btn" href="https://wa.me/2290148057370" target="_blank" rel="noopener">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="light" id="contact">
+  <div class="w cols">
+
+    <div class="rv">
+      <p class="name">Mikael Fico</p>
+      <p class="mut">Co-fondateur de Made For Bounce</p>
+    </div>
+
+    <ul class="links rv">
+
+      <li>
+        <a href="mailto:Mikaelfico85@gmail.com">
+          <span>✉</span>
+          <b>Email</b>
+          <span>Mikaelfico85@gmail.com</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="https://wa.me/2290148057370" target="_blank" rel="noopener">
+          <span>◉</span>
+          <b>WhatsApp</b>
+          <span>01 48 05 73 70</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="https://www.instagram.com/st_mikael_fico_05" target="_blank" rel="noopener">
+          <span>◎</span>
+          <b>Instagram</b>
+          <span>@st_mikael_fico_05</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="https://www.facebook.com/share/1E2TgzZPQh/" target="_blank" rel="noopener">
+          <span>f</span>
+          <b>Facebook</b>
+          <span>Mikael Fico</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="https://x.com/FicoMikael22573" target="_blank" rel="noopener">
+          <span>𝕏</span>
+          <b>X</b>
+          <span>@FicoMikael22573</span>
+        </a>
+      </li>
+
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <span>© 2026 Made For Bounce. Cotonou, Bénin.</span>
+    <span>Première édition · Août 2027</span>
+  </div>
+</footer>
+
 <script>
 (function(){
-  // 1er août 2027 à 00:00, heure de Cotonou (UTC+1).
+
+  /* COMPTE À REBOURS */
+  // 1er août 2027 à minuit, heure de Cotonou.
   const target = Date.UTC(2027,6,31,23,0,0);
+
   const cells = {};
-  ["d","h","m","s"].forEach(k => cells[k] = document.querySelectorAll('[data-u="'+k+'"]'));
-  function set(k,v){cells[k].forEach(el=>el.textContent=v)}
-  function pad(v){return String(v).padStart(2,"0")}
+
+  ["d","h","m","s"].forEach(k => {
+    cells[k] = document.querySelectorAll('[data-u="'+k+'"]');
+  });
+
+  function set(k,v){
+    cells[k].forEach(el => el.textContent = v);
+  }
+
+  function pad(v){
+    return String(v).padStart(2,"0");
+  }
+
   function tick(){
     let diff = Math.max(0,target-Date.now());
     let total = Math.floor(diff/1000);
+
     set("d",Math.floor(total/86400));
     set("h",pad(Math.floor(total%86400/3600)));
     set("m",pad(Math.floor(total%3600/60)));
     set("s",pad(total%60));
   }
-  tick(); setInterval(tick,1000);
 
-  const gate=document.getElementById("gate");
-  function enter(){gate.classList.add("out");document.body.style.overflow="";setTimeout(()=>gate.remove(),850)}
-  document.getElementById("enter").addEventListener("click",enter);
-  document.getElementById("enterQuiet").addEventListener("click",enter);
-  document.body.style.overflow="hidden";
+  tick();
+  setInterval(tick,1000);
 
-  document.getElementById("musicJump").addEventListener("click",()=>{
-    document.getElementById("sp").scrollIntoView({behavior:"smooth",block:"end"});
-    document.getElementById("sp").style.outline="3px solid #ff5b24";
-    setTimeout(()=>document.getElementById("sp").style.outline="",1800);
+
+  /* MUSIQUE */
+  const audio = document.getElementById("festivalAudio");
+  const gate = document.getElementById("entryGate");
+  const enterButton = document.getElementById("enterSite");
+  const audioToggle = document.getElementById("audioToggle");
+
+  audio.volume = 0.32;
+
+  // Le clic du visiteur lance la musique et ouvre le site.
+  enterButton.addEventListener("click", async () => {
+
+    gate.classList.add("hidden");
+
+    try {
+      await audio.play();
+
+      audioToggle.textContent = "♫ PAUSE";
+
+    } catch(error) {
+
+      audioToggle.textContent = "♫ LANCER";
+
+    }
+
   });
 
-  const items=document.querySelectorAll(".rv");
+  // Pause et reprise de la musique.
+  audioToggle.addEventListener("click", async () => {
+
+    if(audio.paused){
+
+      try {
+        await audio.play();
+        audioToggle.textContent = "♫ PAUSE";
+      } catch(error) {
+        audioToggle.textContent = "♫ LANCER";
+      }
+
+    }else{
+
+      audio.pause();
+      audioToggle.textContent = "♫ LANCER";
+
+    }
+
+  });
+
+
+  /* BOUTON ÉCOUTER */
+  document.getElementById("musicJump").addEventListener("click",() => {
+
+    if(audio.paused){
+      audio.play().catch(()=>{});
+      audioToggle.textContent = "♫ PAUSE";
+    }
+
+  });
+
+
+  /* ANIMATIONS DISCRÈTES AU DÉFILEMENT */
+  const items = document.querySelectorAll(".rv");
+
   if("IntersectionObserver" in window){
-    const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-    items.forEach(el=>io.observe(el));
-  } else items.forEach(el=>el.classList.add("in"));
+
+    const io = new IntersectionObserver(entries => {
+
+      entries.forEach(e => {
+
+        if(e.isIntersecting){
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+
+      });
+
+    },{threshold:.12});
+
+    items.forEach(el => io.observe(el));
+
+  }else{
+
+    items.forEach(el => el.classList.add("in"));
+
+  }
+
 })();
 </script>
+
 </body>
 </html>
