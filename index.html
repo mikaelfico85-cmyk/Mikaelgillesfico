@@ -1,74 +1,760 @@
-!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Made For Bounce | Août 2027, Cotonou</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>MADE FOR BOUNCE — Summer 2027</title>
+
 <style>
-:root{
-  --blue:#243EEB; --ivory:#F3EBDD; --night:#111522; --orange:#FF5B24;
-  --font:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
-*,*::before,*::after{box-sizing:inherit}
-body{
-  margin:0;min-height:100%;background:var(--blue);color:var(--ivory);
-  font-family:var(--font);font-stretch:100%;
-  display:flex;flex-direction:column;
-}
-main{
-  flex:1;display:flex;flex-direction:column;justify-content:space-between;
-  padding:clamp(20px,4vw,48px);gap:clamp(24px,5vh,56px);
-  max-width:1280px;width:100%;margin:0 auto;
-}
-.top{display:flex;justify-content:space-between;gap:16px;font-size:clamp(14px,1.6vw,18px);font-weight:600}
-.top span:last-child{text-align:right}
-
-h1{margin:0;line-height:.82;font-weight:900;font-stretch:112%;letter-spacing:-.03em;text-transform:uppercase}
-.made{display:block;font-size:clamp(22px,5vw,56px);font-stretch:100%;letter-spacing:0;margin-bottom:.35em}
-.word{display:flex;align-items:flex-end;font-size:clamp(60px,19.5vw,250px)}
-.ball{
-  position:relative;display:inline-block;flex:none;
-  width:.72em;height:.72em;margin:0 .02em .04em;
-}
-.ball i{
-  position:absolute;inset:0;border-radius:50%;background:var(--orange);
-  transform-origin:50% 100%;animation:bounce 1.5s cubic-bezier(.3,.1,.5,1) infinite;
-}
-.ball::after{
-  content:"";position:absolute;left:10%;right:10%;bottom:-.06em;height:.07em;border-radius:50%;
-  background:var(--night);opacity:.35;animation:shadow 1.5s cubic-bezier(.3,.1,.5,1) infinite;
-}
-@keyframes bounce{
-  0%,100%{transform:translateY(0) scale(1.12,.88)}
-  12%{transform:translateY(-6%) scale(.96,1.05)}
-  50%{transform:translateY(-62%) scale(.94,1.06)}
-  88%{transform:translateY(-6%) scale(.98,1.02)}
-}
-@keyframes shadow{
-  0%,100%{transform:scaleX(1);opacity:.4}
-  50%{transform:scaleX(.55);opacity:.15}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.when{font-size:clamp(18px,3vw,34px);font-weight:700;margin:clamp(16px,3vh,32px) 0 0}
-
-.count{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,24px);
-  margin:0;padding:0;list-style:none;
+html {
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  scroll-behavior: smooth;
 }
-.count li{border-top:3px solid var(--ivory);padding-top:12px}
-.num{
-  display:block;font-size:clamp(44px,10.5vw,150px);font-weight:900;font-stretch:100%;
-  line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;
+
+body {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: visible;
+  background: #080808;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
 }
-.lbl{display:block;margin-top:8px;font-size:clamp(13px,1.5vw,18px);font-weight:600}
-.s .num{color:var(--orange)}
 
-.foot{font-size:clamp(16px,2.2vw,24px);font-weight:600;max-width:32ch}
+button, input {
+  font: inherit;
+}
 
+button {
+  cursor: pointer;
+}
+
+header {
+  width: 100%;
+  min-height: 75px;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #080808;
+  border-bottom: 1px solid #292929;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #f15a24;
+}
+
+.header-label {
+  font-size: 11px;
+  color: #aaa;
+  letter-spacing: 2px;
+}
+
+.hero {
+  min-height: 540px;
+  padding: 100px 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 85% 30%, #292018 0%, transparent 40%),
+    linear-gradient(110deg, #080808, #15110f 65%, #080808);
+  border-bottom: 1px solid #292929;
+}
+
+.eyebrow {
+  color: #f15a24;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 900px;
+  margin: 25px 0;
+  font-size: clamp(42px, 9vw, 95px);
+  line-height: .98;
+  font-weight: 900;
+  letter-spacing: -3px;
+}
+
+.hero h1 span {
+  color: #f15a24;
+}
+
+.hero p {
+  max-width: 580px;
+  color: #c5c5c5;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.meta-item {
+  padding: 12px 17px;
+  border: 1px solid #555;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.hero-button {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 30px;
+  padding: 15px 25px;
+  background: #f15a24;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+section.content {
+  max-width: 1250px;
+  margin: auto;
+  padding: 80px 5%;
+}
+
+.section-heading {
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  margin-top: 12px;
+  font-size: clamp(28px, 5vw, 42px);
+}
+
+.section-heading p {
+  margin-top: 10px;
+  color: #999;
+  line-height: 1.6;
+}
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.ticket {
+  min-width: 0;
+  min-height: 420px;
+  padding: 27px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform .2s ease;
+}
+
+.ticket:hover {
+  transform: translateY(-5px);
+}
+
+.standard {
+  background: #203ccb;
+  color: white;
+}
+
+.premium {
+  background: linear-gradient(140deg, #622b82, #a93d60, #f15a24);
+  color: white;
+}
+
+.vip {
+  background: #101a4d;
+  color: #f1e5ca;
+  border: 2px solid #f15a24;
+}
+
+.salon {
+  background: #f1e5ca;
+  color: #101a4d;
+}
+
+.ticket-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.ticket-symbol {
+  font-size: 23px;
+}
+
+.ticket h3 {
+  margin-top: 30px;
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.ticket-price {
+  margin: 13px 0 22px;
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 900;
+}
+
+.ticket ul {
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.ticket-button {
+  margin-top: 25px;
+  padding: 14px 18px;
+  width: 100%;
+  background: white;
+  color: #111;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.vip .ticket-button {
+  background: #f15a24;
+  color: white;
+}
+
+.salon .ticket-button {
+  background: #101a4d;
+  color: white;
+}
+
+.reservation-info {
+  margin-top: 35px;
+  padding: 28px;
+  border: 1px solid #393939;
+  border-left: 4px solid #f15a24;
+  background: #111;
+  border-radius: 5px;
+}
+
+.reservation-info h3 {
+  margin-bottom: 15px;
+  font-size: 19px;
+}
+
+.reservation-info p {
+  color: #bbb;
+  line-height: 1.9;
+  font-size: 13px;
+}
+
+.contact-section {
+  background: #111;
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+  padding: 55px 7%;
+  text-align: center;
+}
+
+.contact-section h2 {
+  font-size: 30px;
+}
+
+.contact-section p {
+  color: #aaa;
+  margin: 15px 0;
+  line-height: 1.7;
+}
+
+.contact-number {
+  color: #f15a24;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+footer {
+  padding: 35px 6%;
+  text-align: center;
+  background: #080808;
+  color: #777;
+  font-size: 11px;
+  line-height: 2;
+  letter-spacing: 1px;
+}
+
+/* FORMULAIRE */
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  padding: 18px;
+  background: rgba(0,0,0,.88);
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 470px;
+  margin: auto;
+  padding: 27px;
+  background: #151515;
+  color: white;
+  border: 1px solid #444;
+  border-top: 4px solid #f15a24;
+  border-radius: 8px;
+}
+
+.modal-panel h2 {
+  margin: 17px 0;
+  font-size: 25px;
+}
+
+.close-button {
+  float: right;
+  padding: 7px 12px;
+  background: #333;
+  border: none;
+  color: white;
+  border-radius: 3px;
+}
+
+.form-description {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.modal-panel label {
+  display: block;
+  margin: 17px 0 7px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.modal-panel input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #444;
+  background: #080808;
+  color: white;
+  border-radius: 4px;
+  outline: none;
+}
+
+.modal-panel input:focus {
+  border-color: #f15a24;
+}
+
+.total {
+  margin-top: 20px;
+  padding: 17px;
+  background: #252525;
+  border-left: 3px solid #f15a24;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.send-button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px;
+  background: #f15a24;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.form-note {
+  margin-top: 16px;
+  color: #888;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  header {
+    padding: 18px 5%;
+  }
+
+  .logo {
+    font-size: 15px;
+  }
+
+  .header-label {
+    font-size: 9px;
+  }
+
+  .hero {
+    min-height: 500px;
+    padding: 75px 6%;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  section.content {
+    padding: 60px 5%;
+  }
+
+  .ticket-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket {
+    min-height: 380px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ticket {
+    transition: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MADE FOR <span>BOUNCE.</span></div>
+  <div class="header-label">COTONOU · 2027</div>
+</header>
+
+<main>
+
+  <div class="hero">
+    <div class="eyebrow">More than a festival. It's a summer experience.</div>
+
+    <h1>
+      DON'T JUST SPEND YOUR SUMMER.
+      <span>LIVE IT.</span>
+    </h1>
+
+    <p>
+      Deux jours de musique, de culture, de gastronomie,
+      de lifestyle et de rencontres. Une expérience estivale
+      exceptionnelle à Cotonou.
+    </p>
+
+    <div class="hero-meta">
+      <div class="meta-item">AOÛT 2027</div>
+      <div class="meta-item">ESPLANADE DE L'AMAZONE</div>
+      <div class="meta-item">OUVERTURE : 15H</div>
+    </div>
+
+    <a class="hero-button" href="#billetterie">
+      DÉCOUVRIR LES BILLETS
+    </a>
+  </div>
+
+  <section class="content" id="billetterie">
+
+    <div class="section-heading">
+      <div class="eyebrow">Your summer starts here</div>
+      <h2>CHOISIS TON EXPÉRIENCE.</h2>
+      <p>Quatre expériences. Une seule destination.</p>
+    </div>
+
+    <div class="ticket-grid">
+
+      <article class="ticket standard">
+        <div>
+          <div class="ticket-top">
+            <span>MADE FOR BOUNCE</span>
+            <span class="ticket-symbol">●</span>
+          </div>
+          <h3>STANDARD</h3>
+          <div class="ticket-price">10 000 FCFA</div>
+          <ul>
+            <li>Accès au festival</li>
+            <li>Toutes les scènes musicales</li>
+            <li>Village gastronomie & lifestyle</li>
+            <li>Espace entrepreneurs</li>
+            <li>Bracelet officiel</li>
+          </ul>
+        </div>
+        <button class="ticket-button" onclick="openBooking('STANDARD')">
+          RÉSERVER STANDARD
+        </button>
+      </article>
+
+      <article class="ticket premium">
+        <div>
+          <div class="ticket-top">
+            <span>MADE FOR BOUNCE</span>
+            <span class="ticket-symbol">◆</span>
+          </div>
+          <h3>PREMIUM</h3>
+          <div class="ticket-price">35 000 FCFA</div>
+          <ul>
+            <li>Avantages Standard</li>
+            <li>Entrée prioritaire</li>
+            <li>Zone Premium près de la scène</li>
+            <li>Welcome drink</li>
+            <li>T-shirt officiel</li>
+          </ul>
+        </div>
+        <button class="ticket-button" onclick="openBooking('PREMIUM')">
+          RÉSERVER PREMIUM
+        </button>
+      </article>
+
+      <article class="ticket vip">
+        <div>
+          <div class="ticket-top">
+            <span>MADE FOR BOUNCE</span>
+            <span class="ticket-symbol">★</span>
+          </div>
+          <h3>VIP</h3>
+          <div class="ticket-price">125 000 FCFA</div>
+          <ul>
+            <li>Welcome drink</li>
+            <li>T-shirt officiel</li>
+            <li>Fast-track VIP dédié</li>
+            <li>Zone VIP surélevée avec vue sur scène</li>
+            <li>Bar VIP dédié</li>
+            <li>Pack de 3 boissons</li>
+            <li>Parking dédié</li>
+            <li>Hôtesses et service privilégié jusqu'à 00h</li>
+          </ul>
+        </div>
+        <button class="ticket-button" onclick="openBooking('VIP')">
+          RÉSERVER VIP
+        </button>
+      </article>
+
+      <article class="ticket salon">
+        <div>
+          <div class="ticket-top">
+            <span>MADE FOR BOUNCE</span>
+            <span class="ticket-symbol">✦</span>
+          </div>
+          <h3>SALON</h3>
+          <div class="ticket-price">1 500 000 FCFA</div>
+          <ul>
+            <li>Fast-track VIP dédié</li>
+            <li>Welcome drink et T-shirt officiel</li>
+            <li>Salon VIP avec bar</li>
+            <li>Place réservée devant la scène</li>
+            <li>Accès backstage et rencontre avec les artistes</li>
+            <li>Navette et parking dédiés</li>
+            <li>Hôtesses et service privilégié illimité</li>
+            <li>Coffret cadeau Made For Bounce</li>
+          </ul>
+        </div>
+        <button class="ticket-button" onclick="openBooking('SALON')">
+          RÉSERVER SALON
+        </button>
+      </article>
+
+    </div>
+
+    <div class="reservation-info">
+      <h3>COMMENT RÉSERVER ?</h3>
+      <p>
+        01 — Choisis ton billet et la quantité.<br>
+        02 — Remplis le formulaire de réservation.<br>
+        03 — Envoie ta demande sur notre WhatsApp.<br>
+        04 — Notre équipe te communiquera les modalités de paiement.<br>
+        05 — Après vérification du paiement, tes billets PDF seront
+        envoyés sur WhatsApp.
+      </p>
+    </div>
+
+  </section>
+
+  <div class="contact-section">
+    <h2>LET'S MAKE SUMMER COUNT.</h2>
+    <p>Une question concernant ta réservation ? Contacte notre équipe.</p>
+    <div class="contact-number">+229 01 48 05 73 70</div>
+  </div>
+
+</main>
+
+<footer>
+  MADE FOR BOUNCE · COTONOU, BÉNIN · AOÛT 2027<br>
+  DON'T JUST SPEND YOUR SUMMER. LIVE IT.
+</footer>
+
+<!-- FENÊTRE DE RÉSERVATION -->
+
+<div class="modal" id="bookingModal">
+  <div class="modal-panel">
+
+    <button class="close-button" onclick="closeBooking()">FERMER ✕</button>
+
+    <div class="eyebrow">MADE FOR BOUNCE 2027</div>
+    <h2 id="bookingTitle">Ta réservation</h2>
+
+    <p class="form-description">
+      Renseigne tes informations pour envoyer ta demande à notre équipe.
+    </p>
+
+    <label for="customerName">Nom et prénom</label>
+    <input id="customerName" type="text" placeholder="Ton nom complet">
+
+    <label for="customerPhone">Ton numéro WhatsApp</label>
+    <input id="customerPhone" type="tel" placeholder="+229 XX XX XX XX">
+
+    <label for="customerEmail">E-mail (facultatif)</label>
+    <input id="customerEmail" type="email" placeholder="Ton adresse e-mail">
+
+    <label for="ticketQuantity">Nombre de billets</label>
+    <input id="ticketQuantity" type="number" min="1" max="10" value="1">
+
+    <div class="total" id="totalPrice">TOTAL : 10 000 FCFA</div>
+
+    <button class="send-button" onclick="sendReservation()">
+      ENVOYER SUR WHATSAPP
+    </button>
+
+    <p class="form-note">
+      Aucun paiement n'est effectué sur cette page.
+      La réservation sera traitée par notre équipe.
+      Les billets PDF seront envoyés après vérification du paiement.
+    </p>
+
+  </div>
+</div>
+
+<script>
+const WHATSAPP_NUMBER = "2290148057370";
+
+const ticketPrices = {
+  STANDARD: 10000,
+  PREMIUM: 35000,
+  VIP: 125000,
+  SALON: 1500000
+};
+
+let selectedCategory = "STANDARD";
+
+function openBooking(category) {
+  selectedCategory = category;
+
+  document.getElementById("bookingTitle").textContent =
+    "RÉSERVER " + category;
+
+  document.getElementById("customerName").value = "";
+  document.getElementById("customerPhone").value = "";
+  document.getElementById("customerEmail").value = "";
+  document.getElementById("ticketQuantity").value = 1;
+
+  updateTotal();
+
+  document.getElementById("bookingModal").classList.add("show");
+}
+
+function closeBooking() {
+  document.getElementById("bookingModal").classList.remove("show");
+}
+
+function updateTotal() {
+  const quantityInput = document.getElementById("ticketQuantity");
+
+  let quantity = parseInt(quantityInput.value, 10);
+
+  if (!Number.isFinite(quantity)) quantity = 1;
+
+  quantity = Math.max(1, Math.min(10, quantity));
+  quantityInput.value = quantity;
+
+  const total = ticketPrices[selectedCategory] * quantity;
+
+  document.getElementById("totalPrice").textContent =
+    "TOTAL : " + total.toLocaleString("fr-FR") + " FCFA";
+}
+
+document.getElementById("ticketQuantity").addEventListener(
+  "input",
+  updateTotal
+);
+
+function sendReservation() {
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const email = document.getElementById("customerEmail").value.trim();
+
+  const quantity = Number(
+    document.getElementById("ticketQuantity").value
+  );
+
+  if (!name || !phone) {
+    alert("Merci de renseigner ton nom et ton numéro WhatsApp.");
+    return;
+  }
+
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+    alert("Choisis une quantité entre 1 et 10 billets.");
+    return;
+  }
+
+  const unitPrice = ticketPrices[selectedCategory];
+  const total = unitPrice * quantity;
+
+  const message =
+`🎟️ NOUVELLE DEMANDE DE RÉSERVATION
+MADE FOR BOUNCE — AOÛT 2027
+
+Nom et prénom : ${name}
+Numéro WhatsApp : ${phone}
+E-mail : ${email || "Non renseigné"}
+
+Catégorie : ${selectedCategory}
+Quantité : ${quantity}
+Prix unitaire : ${unitPrice.toLocaleString("fr-FR")} FCFA
+MONTANT TOTAL : ${total.toLocaleString("fr-FR")} FCFA
+
+Événement : MADE FOR BOUNCE
+Lieu : Esplanade de l'Amazone, Cotonou
+
+Merci de m'indiquer les modalités de paiement et de confirmer ma réservation.`;
+
+  const whatsappURL =
+    "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(message);
+
+  window.location.href = whatsappURL;
+}
+</script>
+
+</body>
+</html>
