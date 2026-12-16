@@ -1,150 +1,187 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Made For Bounce – Billets</title>
-<meta name="claude:search" content="Prototype de billets pour le festival Made For Bounce à Cotonou, août 2027. Trois billets au design ticket-perforé (Standard, Premium, VIP) avec dégradés, code-barres et prix en FCFA. Inspiré des billets de festival type boarding pass.">
+<title>Une surprise pour toi</title>
+<meta name="claude:search" content="Site de messages surprise en français : on remplit le prénom, le type de message (amour, encouragement, amitié, merci) et le numéro WhatsApp, puis on envoie un lien. La personne ouvre un cadeau animé avec cœurs flottants et découvre un message généré rien que pour elle. Style soirée chaleureuse, couleurs qui changent selon le thème.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#243EEB;--sand:#F3EBDD;--night:#111522;--sun:#FF5B24;--bg:#07090f;--ink:#111522;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;--bg1:#3a0f28;--bg2:#12040e;--acc:#ff6f9f;--ink:#fff5f0;--muted:#dcbcc8;--card:rgba(255,255,255,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--sand);font-family:'Space Grotesk',system-ui,sans-serif;padding:28px 16px 48px}
-h1{font:800 14px 'Archivo',sans-serif;letter-spacing:.04em;text-align:center;margin:0 0 4px}
-.sub{text-align:center;font-size:13px;opacity:.7;margin:0 0 28px}
-.wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
-.tk{--c1:var(--blue);--c2:var(--night);--fg:var(--sand);--ac:var(--sun);
-position:relative;width:min(340px,100%);padding:26px 22px 22px;color:var(--fg);border-radius:22px;
-background:linear-gradient(165deg,var(--c1),var(--c2));overflow:hidden;transition:transform .25s}
-.tk:hover{transform:translateY(-6px) rotate(-.6deg)}
-.tk.premium{--c1:var(--blue);--c2:var(--sun);--fg:var(--sand)}
-.tk.vip{--c1:var(--night);--c2:var(--blue);--fg:var(--sand);--ac:var(--sun);outline:2px solid var(--sun);outline-offset:-10px}
-.tk::before,.tk::after{content:"";position:absolute;left:0;right:0;height:10px;
-background:radial-gradient(circle at 10px 0,var(--bg) 7px,transparent 7.5px) 0 0/20px 10px repeat-x}
-.tk::before{top:0}.tk::after{bottom:0;transform:scaleY(-1)}
-.n{position:absolute;top:52%;width:20px;height:20px;border-radius:50%;background:var(--bg)}
-.n.l{left:-10px}.n.r{right:-10px}
-.tk.salon{--c1:var(--sand);--c2:#E2D3B5;--fg:var(--night);--ac:var(--blue);outline:2px solid var(--night);outline-offset:-10px}
-.salon .hb,.salon .vb{background:#fff}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.tag{background:var(--night);color:var(--sand);font:900 13px 'Archivo',sans-serif;padding:8px 10px;line-height:1}
-.vb{background:var(--sand);padding:6px;width:86px;color:var(--ink);text-align:center;font:500 8px 'Space Grotesk';letter-spacing:.1em}
-.vb svg{display:block;width:100%;height:56px}
-.ev{display:flex;align-items:center;gap:8px;margin-top:22px;font-size:11px;font-weight:500}
-.ev i{flex:1;height:1px;background:currentColor;opacity:.6}
-.big{font:900 62px/.9 'Archivo',sans-serif;letter-spacing:-.03em;margin:8px 0 0;display:flex;align-items:baseline}
-.big b{display:inline-block;width:.62em;height:.62em;border-radius:50%;background:var(--ac);margin:0 .02em;transform:translateY(.03em);animation:b 1.6s ease-in-out 1}
-@keyframes b{0%,100%{transform:translateY(.03em)}40%{transform:translateY(-.35em)}}
-@media (prefers-reduced-motion:reduce){.big b{animation:none}.tk{transition:none}}
-.row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:6px}
-.mo{font:900 17px 'Archivo'}
-.rule{border:0;border-top:1.5px solid currentColor;margin:12px 0;opacity:.85}
-.sl{font-size:11px;font-weight:500;line-height:1.35;margin:0}
-.tier{font:900 44px/.92 'Archivo',sans-serif;margin:18px 0 0;letter-spacing:-.02em;text-transform:uppercase}
-.pr{font:800 22px 'Archivo';margin:8px 0 0;color:var(--ac)}
-.pr small{font:500 12px 'Space Grotesk';color:var(--fg);opacity:.8}
-.pk{list-style:none;margin:16px 0 0;padding:0;font-size:12.5px;line-height:1.3;display:grid;gap:6px}.pk li{display:flex;gap:8px}.pk li::before{content:"";flex:none;width:7px;height:7px;margin-top:5px;border-radius:50%;background:var(--ac)}.pk .pl{font-weight:700}
-.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:22px;font-size:11px}
-.meta b{display:block;font:700 15px 'Space Grotesk';margin-bottom:1px}
-.meta span{opacity:.85}
-.meta div:nth-child(even){text-align:right}
-.hb{background:var(--sand);padding:8px 10px;margin-top:22px;color:var(--ink)}
-.hb svg{display:block;width:100%;height:52px}
-.hb p{margin:4px 0 0;font:500 8px 'Space Grotesk';letter-spacing:.16em;text-align:center}
-.rb{display:block;width:100%;margin-top:14px;padding:12px;border:0;border-radius:12px;background:var(--night);color:var(--sand);font:800 14px 'Archivo',sans-serif;cursor:pointer}
-.rb:focus-visible,.go:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-#m{position:fixed;inset:0;z-index:9;background:rgba(7,9,15,.92);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
-#m[hidden]{display:none}
-.pn{background:var(--sand);color:var(--ink);border-radius:18px;padding:22px;width:min(340px,100%);margin:auto}
-.pn h3{font:900 20px 'Archivo';margin:0 0 12px}
-.pn input{width:100%;padding:12px;margin:0 0 10px;border:1.5px solid var(--ink);border-radius:10px;font:500 15px 'Space Grotesk';background:#fff;color:var(--ink)}
-.go{width:100%;padding:13px;border:0;border-radius:12px;background:var(--sun);color:#fff;font:800 14px 'Archivo';cursor:pointer}
-.ln{display:block;margin:10px auto 0;background:none;border:0;color:inherit;text-decoration:underline;font:500 13px 'Space Grotesk';cursor:pointer}
-.qb{background:#fff;padding:10px;margin:16px auto 0;width:max-content;color:var(--ink);text-align:center}
-.qc{font:500 9px 'Space Grotesk';word-break:break-all;max-width:170px;margin-top:6px}
-.ctl{max-width:340px;margin:44px auto 0;text-align:center}
-.ctl h2{font:900 18px 'Archivo';margin:0 0 6px}.ctl p{font-size:12px;opacity:.75;margin:0 0 12px}
-.ctl input{width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--sand);background:transparent;color:var(--sand);font:500 14px 'Space Grotesk'}
-.ctl .go{margin-top:10px;background:var(--blue)}
-#res{margin-top:14px;font:700 15px 'Space Grotesk'}
-body{padding-top:0}
-.cd{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;margin:0 -16px;padding:10px 12px;background:var(--night);border-bottom:2px solid var(--sun);display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
-.cl{font:800 12px 'Archivo';letter-spacing:.12em;color:var(--sun)}
-#cdv{display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
-#cdv b{font:900 26px 'Archivo'}#cdv i{font:700 11px 'Space Grotesk';font-style:normal;opacity:.7;margin-right:8px}
-.hero{text-align:center;padding:56px 0 40px;background:radial-gradient(circle at 50% 0,rgba(36,62,235,.55),transparent 70%)}
-.hero .big{justify-content:center;font-size:clamp(64px,22vw,130px);margin:10px 0}
-.ev2{font:500 12px 'Space Grotesk';letter-spacing:.14em;text-transform:uppercase;margin:0}
-.sl2{font:500 17px 'Space Grotesk';margin:0 0 24px}
-.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-a.go{display:inline-block;width:auto;padding:13px 22px;text-decoration:none;text-align:center}
-a.b2{background:var(--blue)}
-.sec{max-width:720px;margin:0 auto;padding:36px 0 8px;text-align:center}
-.sec h2{font:900 26px 'Archivo';margin:0 0 12px}
-.sec>p{line-height:1.55;opacity:.9}
-.pil{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0;text-align:left}
-.pil div{background:rgba(243,235,221,.08);border:1px solid rgba(243,235,221,.18);border-radius:16px;padding:16px}
-.pil b{display:block;font:800 16px 'Archivo';margin-bottom:4px}.pil span{font-size:13px;opacity:.8}
-.ter{font:800 13px 'Archivo';letter-spacing:.08em;color:var(--sun)}
-.soon{display:inline-block;background:var(--sun);color:#fff;font:800 15px 'Archivo';padding:10px 18px;border-radius:999px;margin:0 0 8px}
-footer{text-align:center;font-size:12px;opacity:.6;margin-top:48px}
+html[data-tone=encouragement]{--bg1:#0b4048;--bg2:#04171a;--acc:#ffc857;--muted:#b6d6d8}
+html[data-tone=amitie]{--bg1:#2d1c70;--bg2:#0d0724;--acc:#6fe3ff;--muted:#c3bdea}
+html[data-tone=merci]{--bg1:#11452f;--bg2:#06180f;--acc:#ffb38a;--muted:#bcdcc9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 90% at 50% 0%,var(--bg1),var(--bg2) 72%) fixed;overflow-x:hidden}
+main{position:relative;z-index:1;max-width:30rem;margin:0 auto;padding:1.6rem 1.1rem 3rem;display:flex;flex-direction:column;gap:1rem}
+h1{margin:.4rem 0 0;font-size:clamp(2rem,9vw,2.8rem);line-height:1;letter-spacing:-.03em;font-weight:800}
+.sub{margin:0;color:var(--muted);line-height:1.5}
+label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:.3rem}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:.75rem .9rem}
+select option{color:#111}
+input::placeholder{color:var(--muted);opacity:.7}
+.row{display:flex;gap:.6rem}.row>*:first-child{flex:0 0 42%}.row>*:last-child{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font:inherit;color:var(--ink);background:var(--card);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.55rem 1rem;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);color:#2a1020;border-color:var(--acc);font-weight:800}
+.btn{display:inline-block;text-align:center;text-decoration:none;font:inherit;font-weight:800;border:0;border-radius:999px;padding:.95rem 1.5rem;background:var(--acc);color:#2a1020;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid rgba(255,255,255,.25)}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.err{color:#ffb4b4;min-height:1.2em;margin:0}
+#result{display:none;flex-direction:column;gap:.7rem;background:var(--card);border-radius:16px;padding:1rem}
+#result p{margin:0;color:var(--muted);font-size:.9rem;word-break:break-all}
+#gift{display:none;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+.box{font-size:5.5rem;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+#lines{display:none;flex-direction:column;gap:1.1rem;text-align:left}
+#lines p{margin:0;font-size:clamp(1.1rem,4.6vw,1.35rem);line-height:1.5;opacity:0;transform:translateY(14px);transition:opacity .9s,transform .9s}
+#lines p.on{opacity:1;transform:none}
+#lines p.first{font-size:clamp(1.5rem,7vw,2rem);font-weight:800;line-height:1.15;color:var(--acc)}
+#lines p.sig{color:var(--acc);font-weight:800}
+.fl{position:fixed;bottom:-3rem;z-index:0;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.box{animation:none}#lines p{transition:none}}
 </style>
 </head>
 <body>
-<div class="cd" role="timer" aria-label="Compte à rebours"><span class="cl">AOÛT 2027</span><div id="cdv"><b id="d">--</b><i>J</i><b id="hh">--</b><i>H</i><b id="mm">--</b><i>M</i><b id="ss">--</b><i>S</i></div></div>
-<header class="hero"><p class="ev2">Festival d’été international · Cotonou</p><h1 class="big">B<b></b>UNCE</h1><p class="sl2">Don’t just spend your summer. Live it.</p><div class="cta"><a href="#tickets" class="go">Les tickets</a><a href="https://open.spotify.com/album/0Uq4u4UvnkLtofhMy4TOwe" target="_blank" rel="noopener" class="go b2">🎵 L’ambiance</a></div></header>
-<section class="sec"><h2>C’est quoi Made For Bounce ?</h2><p>Un village festival urbain, pensé comme un grand rendez-vous annuel à Cotonou. Première édition en août 2027 : de la musique, de la gastronomie, des entrepreneurs et la culture lifestyle, au même endroit, dans l’esprit detty summer.</p><div class="pil"><div><b>🎶 Musique</b><span>Scènes et DJ pour faire vibrer l’été.</span></div><div><b>🍽️ Gastronomie</b><span>Un village de saveurs à découvrir.</span></div><div><b>💼 Entrepreneuriat</b><span>Un espace pour les créateurs et les marques.</span></div><div><b>👟 Lifestyle</b><span>Culture urbaine et énergie de la ville.</span></div></div><p class="ter">SUMMER CULTURE × URBAN ENERGY × INTERNATIONAL PREMIUM</p></section>
-<section class="sec" id="tickets"><h2>Tickets</h2><p class="soon">Les tickets seront bientôt disponibles</p><p class="sub">4 pass : Standard, Premium, VIP et Salon. Réservation en mode test, sans paiement.</p></section>
-<div class="wrap" id="w"></div>
-<div id="m" hidden><div class="pn" id="pn"></div></div>
-
-<section class="sec" id="contact"><h2>Contact</h2><p>Mikael Fico, co-fondateur</p><div class="cta" id="ct"></div></section>
-<footer>© Made For Bounce · Cotonou, Bénin</footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<main id="make">
+  <h1>Prépare une surprise 🎁</h1>
+  <p class="sub">Remplis les infos, un message est généré pour la personne. Elle le découvre en ouvrant le lien reçu sur WhatsApp.</p>
+  <div><label for="fTo">Prénom de la personne</label><input id="fTo" maxlength="30" autocomplete="off"></div>
+  <div><label for="fFrom">Ton prénom</label><input id="fFrom" maxlength="30" autocomplete="off"></div>
+  <div><label>Type de message</label>
+    <div class="chips" id="chips">
+      <button class="chip" type="button" data-t="amour" aria-pressed="true">Amour 💕</button>
+      <button class="chip" type="button" data-t="encouragement" aria-pressed="false">Encouragement 💪</button>
+      <button class="chip" type="button" data-t="amitie" aria-pressed="false">Amitié 🤝</button>
+      <button class="chip" type="button" data-t="merci" aria-pressed="false">Merci 🙏</button>
+    </div></div>
+  <div><label for="fQ">Ce que tu admires chez elle (facultatif)</label><input id="fQ" maxlength="60" placeholder="son courage, son sourire…"></div>
+  <div><label for="fM">Un petit mot perso (facultatif)</label><input id="fM" maxlength="120" placeholder="une phrase rien que pour elle"></div>
+  <div><label for="fPhone">Numéro WhatsApp</label>
+    <div class="row"><select id="fCode" aria-label="Pays"></select><input id="fPhone" inputmode="tel" placeholder="Numéro" autocomplete="off"></div></div>
+  <p class="err" id="err" role="alert"></p>
+  <button class="btn" id="make-btn" type="button">Créer la surprise</button>
+  <div id="result">
+    <a class="btn" id="wa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+    <button class="btn alt" id="copy" type="button">Copier le lien</button>
+    <a class="btn alt" id="prev" target="_blank" rel="noopener">Voir comme elle le verra</a>
+    <p id="lnk"></p>
+  </div>
+</main>
+<main id="gift">
+  <div id="gate">
+    <div class="box">🎁</div>
+    <h1 id="gTitle"></h1>
+    <p class="sub">Prends un petit moment, c’est pour toi.</p>
+    <p><button class="btn" id="open" type="button">Ouvrir ma surprise</button></p>
+  </div>
+  <div id="lines"></div>
+</main>
 <script>
-var T=[
-{k:'standard',n:'Standard',p:'10 000',acc:'Accès général',z:'Zone festival',no:'2027100001',pk:['Accès au festival','Toutes les scènes musique','Village gastronomie & lifestyle','Espace entrepreneurs','Bracelet officiel']},
-{k:'premium',n:'Premium',p:'35 000',acc:'Accès premium',z:'Zone premium',no:'2027350001',pk:['Accès au festival','Toutes les scènes musique','Village gastronomie & lifestyle','Espace entrepreneurs','Bracelet officiel','*Entrée prioritaire','*Zone premium près de la scène','*Welcome drink','*T-shirt officiel']},
-{k:'vip',n:'VIP',p:'125 000',acc:'Accès VIP',z:'Zone VIP',no:'2027125001',pk:['Accès au festival','Toutes les scènes musique','Village gastronomie & lifestyle','Espace entrepreneurs','Bracelet officiel','Welcome drink','T-shirt officiel','*Coupe-file VIP dédié','*Zone VIP surélevée avec vue scène','*Bar VIP dédié','*Pack 3 boissons','*Parking dédié','*Hôtesses & service privilégié jusqu’à 00h']},
-{k:'salon',n:'Salon',p:'1 500 000',acc:'Accès salon',z:'Salon',no:'20271500001',pk:['Accès au festival','Toutes les scènes musique','Village gastronomie & lifestyle','Espace entrepreneurs','Bracelet officiel','Coupe-file VIP dédié','Welcome drink','T-shirt officiel','*Lounge VIP avec bar','*Front stage réservé','*Accès backstage & rencontres artistes','*Navette et parking dédiés','*Hôtesses & service privilégié illimité','*Coffret cadeau Made For Bounce']}];
-function bars(s,n,h,w){var x=0,o='',v=+s.slice(-6);for(var i=0;i<n;i++){v=(v*9301+49297)%233280;var bw=1+Math.floor(v/233280*3.4);if(i%2==0)o+='<rect x="'+x+'" y="0" width="'+bw+'" height="'+h+'" fill="#111522"/>';x+=bw}
-return '<svg viewBox="0 0 '+x+' '+h+'" preserveAspectRatio="none" aria-hidden="true">'+o+'</svg>'}
-document.getElementById('w').innerHTML=T.map(function(t){return '<article class="tk '+t.k+'" aria-label="Billet '+t.n+'">'+
-'<span class="n l"></span><span class="n r"></span>'+
-'<div class="top"><div class="tag">MADE FOR<br>BOUNCE</div><div class="vb">'+bars(t.no,34,56)+'<div>'+t.no+'</div></div></div>'+
-'<div class="ev">Festival d’été international<i></i></div>'+
-'<h2 class="big">B<b></b>UNCE</h2>'+
-'<div class="row"><p class="sl">Don’t just spend your summer.<br>Live it.</p><span class="mo">AOÛT 2027</span></div>'+
-'<hr class="rule">'+
-'<div class="tier">'+t.n+'</div>'+
-'<p class="pr">'+t.p+' <small>FCFA</small></p>'+
-'<ul class="pk">'+t.pk.map(function(a,i){return '<li'+(a.charAt(0)=='*'?' class="pl"':'')+'>'+a.replace('*','')+'</li>'}).join('')+'</ul>'+
-'<div class="meta"><div><b>Août 2027</b><span>Date</span></div><div><b>'+t.acc+'</b><span>Pass</span></div>'+
-'<div><b>Cotonou, Bénin</b><span>Lieu</span></div><div><b>'+t.z+'</b><span>Zone</span></div></div>'+
-'<div class="hb">'+bars(t.no+'7',70,52)+'<p>'+t.no+'</p></div><button class="rb" data-k="'+t.k+'">Réserver (test)</button></article>'}).join('');
-var tm={};T.forEach(function(t){tm[t.k]=t});
-function h(s){var x=7;for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))%46656;return ('00'+x.toString(36).toUpperCase()).slice(-3)}
-function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
-var M=document.getElementById('m'),P=document.getElementById('pn');
-function closeM(){M.hidden=true;P.innerHTML=''}
-function openF(k){var t=tm[k];P.innerHTML='<h3>Réserver · '+t.n+'</h3><input id="fn" placeholder="Ton nom" aria-label="Nom"><input id="ft" type="tel" placeholder="Téléphone (WhatsApp)" aria-label="Téléphone"><input id="fe" type="email" placeholder="Email (optionnel)" aria-label="Email"><button class="go" id="fg">Confirmer (test, sans paiement)</button><button class="ln" id="fc">Annuler</button>';M.hidden=false;document.getElementById('fc').onclick=closeM;document.getElementById('fg').onclick=function(){var n=document.getElementById('fn').value.trim();if(!n){document.getElementById('fn').focus();return}var tf=document.getElementById('ft').value,em=document.getElementById('fe').value.trim();if(!tf.trim()&&!em){document.getElementById('ft').focus();return}mk(t,n,tf,em)}}
-function mk(t,n,tf,em){var na=n.normalize('NFD').replace(/[^ -~]/g,'').split('|').join(' ').trim()||'client',r=Math.random().toString(36).slice(2,8).toUpperCase(),pl=['MFB',t.k,r,na,h(t.k+r+na)].join('|');
-P.innerHTML='<article class="tk '+t.k+'" style="width:100%"><div class="top"><div class="tag">MADE FOR<br>BOUNCE</div><div class="qb" style="margin:0;padding:6px"><div id="qr"></div></div></div><div class="ev">Festival d’été international<i></i></div><h2 class="big">B<b></b>UNCE</h2><div class="row"><p class="sl">Don’t just spend your summer.<br>Live it.</p><span class="mo">AOÛT 2027</span></div><hr class="rule"><div class="tier">'+t.n+'</div><p class="pr">'+t.p+' <small>FCFA</small></p><p class="sl" style="margin-top:10px">Réservé au nom de</p><div class="mo" style="font-size:20px">'+esc(n)+'</div><ul class="pk">'+t.pk.map(function(a){return '<li'+(a.charAt(0)=='*'?' class="pl"':'')+'>'+a.replace('*','')+'</li>'}).join('')+'</ul><div class="meta"><div><b>Août 2027</b><span>Date</span></div><div><b>'+t.acc+'</b><span>Pass</span></div><div><b>Cotonou, Bénin</b><span>Lieu</span></div><div><b>'+t.z+'</b><span>Zone</span></div></div><p class="sl" style="margin-top:16px"><b>Réf. '+r+'</b> · TEST · NON PAYÉ</p><div class="qc" style="max-width:none;opacity:.75">'+esc(pl)+'</div></article><button class="ln" id="fc">Fermer</button>';
-new QRCode(document.getElementById('qr'),{text:pl,width:112,height:112});
-var msg='\ud83c\udf9f\ufe0f MADE FOR BOUNCE · Billet '+t.n+'\nNom : '+n+'\nRéf : '+r+'\nAoût 2027 · Cotonou, Bénin\nCode : '+pl+'\n(TEST · non payé)',d=tf.replace(/[^0-9]/g,''),bx=document.createElement('div');bx.className='cta';bx.style.margin='14px 0 0';
-if(d){if(d.length==10)d='229'+d;bx.innerHTML+='<a class="go" target="_blank" rel="noopener" href="https://wa.me/'+d+'?text='+encodeURIComponent(msg)+'">Recevoir sur WhatsApp</a>'}
-if(em){bx.innerHTML+='<a class="go b2" href="mailto:'+em.replace(/[^a-zA-Z0-9@._+-]/g,'')+'?subject='+encodeURIComponent('Ton billet '+t.n+' · Made For Bounce')+'&body='+encodeURIComponent(msg)+'">Recevoir par email</a>'}
-P.insertBefore(bx,document.getElementById('fc'));document.getElementById('fc').onclick=closeM}
-document.getElementById('w').onclick=function(e){var b=e.target.closest('.rb');if(b)openF(b.dataset.k)};
-var cb=document.getElementById('cbt');if(cb)cb.onclick=function(){var p=document.getElementById('cin').value.trim().split('|'),o=document.getElementById('res');if(p.length==5&&p[0]=='MFB'&&tm[p[1]]&&h(p[1]+p[2]+p[3])==p[4]){o.textContent='✅ Valide : '+tm[p[1]].n+' · '+p[3]+' · '+p[2];o.style.color='#5be08a'}else{o.textContent='❌ Billet invalide';o.style.color='#ff7a5c'}};
-var TG=new Date('2027-08-01T00:00:00+01:00');function tick(){var s=Math.max(0,Math.floor((TG-new Date())/1000)),p=function(n){return ('0'+n).slice(-2)};document.getElementById('d').textContent=Math.floor(s/86400);document.getElementById('hh').textContent=p(Math.floor(s%86400/3600));document.getElementById('mm').textContent=p(Math.floor(s%3600/60));document.getElementById('ss').textContent=p(s%60)}tick();setInterval(tick,1000);
-var CF={email:'Mikaelfico85@gmail.com',wa:'2290148057370',ig:'st_mikael_fico_05'},L=[];
-if(CF.email)L.push(['Email','mailto:'+CF.email]);if(CF.wa)L.push(['WhatsApp','https://wa.me/'+CF.wa.replace(/[^0-9]/g,'')]);if(CF.ig)L.push(['Instagram','https://instagram.com/'+CF.ig.replace('@','')]);
-document.getElementById('ct').innerHTML=L.length?L.map(function(l){return '<a class="go" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>'}).join(''):'<p class="sub">Contacts bientôt disponibles</p>';
+const BASE=location.origin+location.pathname;
+const SHORT=BASE.includes('claude.ai');
+const BANK={
+amour:{e:['💕','❤️','💖','💗'],
+o:['{n}, il y a des personnes qui changent tout dans une vie. Toi, tu fais partie de celles-là.','{n}, si je devais choisir un seul endroit où être, ce serait près de toi.','{n}, je voulais te le dire autrement qu’avec un simple message.','{n}, tu fais partie des plus belles choses qui me soient arrivées.','{n}, ton sourire fait plus de bien que tu ne l’imagines.'],
+b:['Avec toi, même les journées difficiles deviennent légères. Tu me donnes envie d’être meilleur sans jamais me forcer.','Ta présence me rassure, ta voix m’apaise, et ton cœur me donne envie de me battre pour de grandes choses.','Merci pour ta patience, ton écoute et ta façon unique d’aimer. Je ne te le dis pas assez, alors le voici écrit.','Chaque jour à tes côtés est une raison de remercier la vie.','Je ne suis pas toujours doué avec les mots, mais mon cœur sait exactement ce qu’il ressent quand il pense à toi.'],
+c:['Je t’aime, tout simplement. 💕','Reste exactement comme tu es, c’est ça que j’aime.','Aujourd’hui et pour longtemps, je suis là.','Tu mérites tout l’amour du monde, et j’essaie de t’en donner un peu chaque jour.','Merci d’exister, et merci d’être dans ma vie.']},
+encouragement:{e:['✨','💪','🌟','🔥'],
+o:['{n}, je pense à toi et j’ai envie de te rappeler une chose : tu as plus de force en toi que tu ne le crois.','{n}, les journées lourdes ne durent jamais. Ce que tu portes en ce moment, tu vas le poser un jour, la tête haute.','{n}, tu avances, même quand tu as l’impression de faire du surplace.','{n}, je voulais juste que tu reçoives un peu de lumière aujourd’hui.','{n}, ce message est là pour te dire que quelqu’un croit en toi, vraiment.'],
+b:['Tout ce que tu as déjà traversé prouve que tu sais te relever. Cette étape ne fera pas exception.','Ne compare pas ton chapitre 3 au chapitre 20 des autres. Ton rythme est le bon.','Les efforts que personne ne voit finissent toujours par se voir. Continue, ça va payer.','Respire et fais un pas à la fois. Tu n’as pas besoin de tout avoir compris pour avancer.','Tu as le droit d’être fatigué, jamais le droit d’abandonner ton rêve. Repose-toi, puis repars.'],
+c:['Je crois en toi, et je serai là pour applaudir. 💪','Tu vas y arriver, c’est une question de temps.','Tiens bon, la suite va être belle.','Garde la tête haute, tu es plus près que tu ne le penses.','Et si tu doutes, relis ce message.']},
+amitie:{e:['🤝','🎉','💛','😄'],
+o:['{n}, tu fais partie des rares personnes sur qui on peut compter les yeux fermés.','{n}, ce message est pour te dire que ton amitié est un vrai cadeau.','{n}, entre nous y a pas besoin de grands discours, mais aujourd’hui j’ai envie d’en faire un.','{n}, merci d’être celui ou celle qui reste, dans les bons comme dans les mauvais moments.','{n}, je voulais te surprendre pour te dire à quel point tu comptes.'],
+b:['Avec toi, les rires sont plus forts et les soucis plus petits. Peu de gens ont ce pouvoir.','Tu m’as soutenu quand j’en avais besoin, parfois sans même que je te le demande.','Ton conseil, ton humour et ta loyauté font de toi quelqu’un de précieux.','On a partagé des moments qu’on n’oubliera pas, et il y en aura encore plein d’autres.','Dans ce monde où tout va vite, avoir quelqu’un comme toi, c’est une vraie richesse.'],
+c:['Merci d’être toi. 🤝','Quoi qu’il arrive, tu m’as dans ton camp.','À nous les grandes choses, ensemble.','T’es un vrai, ne change jamais.','Quelle chance de t’avoir dans ma vie.']},
+merci:{e:['🙏','🌸','💛','✨'],
+o:['{n}, je ne te l’ai peut-être pas assez dit : merci.','{n}, il y a des gestes qui ne s’oublient pas, et les tiens en font partie.','{n}, j’ai pris un moment pour te dire quelque chose d’important : merci du fond du cœur.','{n}, sans toi, bien des choses auraient été plus difficiles pour moi.','{n}, ce message est petit, mais ma gratitude est énorme.'],
+b:['Ton aide, ton temps et ta bienveillance ont fait une vraie différence dans ma vie.','Tu as été là sans rien attendre en retour, et ça, c’est rare et précieux.','Chaque conseil, chaque coup de main, chaque sourire : je garde tout ça avec moi.','Tu as cru en moi quand j’avais du mal à y croire moi-même.','Ce que tu as fait pour moi, je ne l’oublierai jamais.'],
+c:['Que Dieu te le rende au centuple. 🙏','Merci, merci et encore merci.','Tu mérites que la vie te rende tout ce que tu donnes.','Si un jour tu as besoin de moi, je serai là.','Du fond du cœur, merci.']}
+};
+const CODES=[['229','Bénin +229',false],['225','Côte d’Ivoire +225',false],['228','Togo +228',false],['221','Sénégal +221',false],['33','France +33',true],['234','Nigeria +234',true],['1','USA/Canada +1',false],['','Autre (numéro complet)',false]];
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+CODES.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c[1];$('fCode').appendChild(o)});
+let tone='amour';
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;tone=b.dataset.t;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));document.documentElement.dataset.tone=tone});
+function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));return 'p'+Array.from(b,x=>x.toString(16).padStart(2,'0')).join('')}
+function dec(h){try{if(h[0]!=='p')return null;const x=h.slice(1);if(!/^([0-9a-f]{2})+$/.test(x))return null;const o=JSON.parse(new TextDecoder().decode(new Uint8Array(x.match(/../g).map(v=>parseInt(v,16)))));if(!o||!BANK[o.t]||!o.n||!o.s)return null;return o}catch(e){return null}}
+function phone(){let n=phone0();return /^22901\d{8}$/.test(n)?'229'+n.slice(5):n}
+function phone0(){
+  const raw=$('fPhone').value.trim();let d=raw.replace(/\D/g,'');
+  if(raw.startsWith('+'))return d;
+  if(d.startsWith('00'))return d.slice(2);
+  const c=CODES[$('fCode').value];
+  if(!c[0])return d;
+  if(d.startsWith(c[0])&&d.length>=c[0].length+8)return d;
+  if(c[2]&&d[0]==='0')d=d.slice(1);
+  return c[0]+d;
+}
+let link='';
+$('make-btn').addEventListener('click',()=>{
+  const n=$('fTo').value.trim(),s=$('fFrom').value.trim(),num=phone();
+  const err=$('err');err.textContent='';
+  if(!n||!s){err.textContent='Écris le prénom de la personne et le tien.';return}
+  if(num.length<9||num.length>15){err.textContent='Numéro incomplet. Vérifie le pays et le numéro.';return}
+  const sl=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  if(SHORT&&(!sl(n)||!sl(s))){err.textContent='Utilise des lettres dans les prénoms.';return}
+  link=SHORT?BASE+'#for-'+sl(n)+'-from-'+sl(s)+'-'+tone:BASE+'#'+enc({n,s,t:tone,q:$('fQ').value.trim(),m:$('fM').value.trim()});
+  const text='Salut '+n+' 🎁 J’ai une surprise pour toi. Ouvre ce lien quand tu as un moment : '+link;
+  $('wa').href='https://wa.me/'+num+'?text='+encodeURIComponent(text);
+  $('prev').href=link;
+  $('lnk').textContent='Numéro utilisé : +'+num+(SHORT&&($('fQ').value.trim()||$('fM').value.trim())?'. Dans l’aperçu claude.ai, la qualité et le mot perso ne passent pas dans le lien. Ils marchent sur GitHub.':'');
+  $('result').style.display='flex';
+  $('result').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+});
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(link);$('lnk').textContent='Lien copié ✅'}catch(e){$('lnk').textContent='Copie ce lien : '+link}
+});
+function rng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  let a=h>>>0;return()=>{a|=0;a=a+1831565813|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function floaters(emojis){
+  if(reduce)return;
+  const go=()=>{const el=document.createElement('span');el.className='fl';el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    el.style.left=Math.random()*95+'vw';el.style.fontSize=(1.2+Math.random()*1.8)+'rem';el.style.animationDuration=(6+Math.random()*6)+'s';
+    document.body.appendChild(el);setTimeout(()=>el.remove(),13000)};
+  for(let i=0;i<14;i++)setTimeout(go,i*180);
+  setInterval(go,700);
+}
+function showGift(o){
+  document.documentElement.dataset.tone=o.t;
+  $('make').style.display='none';$('gift').style.display='flex';
+  $('gTitle').textContent=o.s+' t’a préparé une surprise';
+  const B=BANK[o.t],r=rng(JSON.stringify(o)),pick=a=>a[Math.floor(r()*a.length)];
+  const lines=[pick(B.o).replace(/\{n\}/g,o.n)];
+  lines.push(pick(B.b));
+  if(o.q)lines.push('Ce que j’admire chez toi : '+o.q+'.');
+  if(o.m)lines.push('Et un petit mot rien que pour toi : « '+o.m+' »');
+  lines.push(pick(B.c));
+  const box=$('lines');
+  lines.forEach((t,i)=>{const p=document.createElement('p');p.textContent=t;if(i===0)p.className='first';box.appendChild(p)});
+  const sig=document.createElement('p');sig.className='sig';sig.textContent='— '+o.s;box.appendChild(sig);
+  const again=document.createElement('p');again.style.opacity=1;again.style.transform='none';
+  const a=document.createElement('a');a.className='btn alt';a.href=BASE;a.target='_blank';a.rel='noopener';a.textContent='Créer une surprise pour quelqu’un';
+  again.appendChild(a);again.className='again';
+  $('open').addEventListener('click',()=>{
+    $('gate').style.display='none';box.style.display='flex';floaters(B.e);
+    Array.from(box.querySelectorAll('p')).forEach((p,i)=>setTimeout(()=>p.classList.add('on'),400+i*1800));
+    setTimeout(()=>box.appendChild(again),400+(lines.length+1)*1800);
+  },{once:true});
+}
+function decShort(h){const m=h.match(/^for-(.+)-from-(.+)-(amour|encouragement|amitie|merci)$/);if(!m)return null;const P=x=>x.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');return{n:P(m[1]),s:P(m[2]),t:m[3],q:'',m:''}}
+let shown=false;
+function route(){
+  let h='';try{h=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(e){}
+  const o=h?(dec(h)||decShort(h)):null;
+  if(o&&!shown){shown=true;showGift(o)}
+}
+route();
+addEventListener('hashchange',()=>{if(shown)location.reload();else route()});
+addEventListener('pageshow',route);
 </script>
 </body>
 </html>
-
