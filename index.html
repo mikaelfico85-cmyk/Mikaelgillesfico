@@ -12,7 +12,10 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html[data-tone=encouragement]{--bg1:#0b4048;--bg2:#04171a;--acc:#ffc857;--muted:#b6d6d8}
 html[data-tone=amitie]{--bg1:#2d1c70;--bg2:#0d0724;--acc:#6fe3ff;--muted:#c3bdea}
+html[data-tone=flamme]{--bg1:#4a1208;--bg2:#190503;--acc:#ff8a3d;--muted:#e8c3b0}
 html[data-tone=merci]{--bg1:#11452f;--bg2:#06180f;--acc:#ffb38a;--muted:#bcdcc9}
+#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.ny{margin:0;font-weight:800;color:var(--acc);letter-spacing:.02em}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 90% at 50% 0%,var(--bg1),var(--bg2) 72%) fixed;overflow-x:hidden}
 main{position:relative;z-index:1;max-width:30rem;margin:0 auto;padding:1.6rem 1.1rem 3rem;display:flex;flex-direction:column;gap:1rem}
@@ -47,7 +50,9 @@ input::placeholder{color:var(--muted);opacity:.7}
 </style>
 </head>
 <body>
+<canvas id="fw"></canvas>
 <main id="make">
+  <p class="ny">Bonne année 2027 🎆</p>
   <h1>Prépare une surprise 🎁</h1>
   <p class="sub">Remplis les infos, un message est généré pour la personne. Elle le découvre en ouvrant le lien reçu sur WhatsApp.</p>
   <div><label for="fTo">Prénom de la personne</label><input id="fTo" maxlength="30" autocomplete="off"></div>
@@ -58,22 +63,26 @@ input::placeholder{color:var(--muted);opacity:.7}
       <button class="chip" type="button" data-t="encouragement" aria-pressed="false">Encouragement 💪</button>
       <button class="chip" type="button" data-t="amitie" aria-pressed="false">Amitié 🤝</button>
       <button class="chip" type="button" data-t="merci" aria-pressed="false">Merci 🙏</button>
+      <button class="chip" type="button" data-t="flamme" aria-pressed="false">Déclaration 🔥</button>
     </div></div>
-  <div><label for="fQ">Ce que tu admires chez elle (facultatif)</label><input id="fQ" maxlength="60" placeholder="son courage, son sourire…"></div>
-  <div><label for="fM">Un petit mot perso (facultatif)</label><input id="fM" maxlength="120" placeholder="une phrase rien que pour elle"></div>
+  <div><label for="fQ">Une qualité que tu admires, écrite comme si tu lui parlais (facultatif)</label><input id="fQ" maxlength="60" placeholder="ton courage, ta gentillesse…"></div>
+  <div><label for="fM">Un petit mot perso (facultatif)</label><input id="fM" maxlength="120" placeholder="une phrase, écrite comme si tu lui parlais"></div>
   <div><label for="fPhone">Numéro WhatsApp</label>
     <div class="row"><select id="fCode" aria-label="Pays"></select><input id="fPhone" inputmode="tel" placeholder="Numéro" autocomplete="off"></div></div>
   <p class="err" id="err" role="alert"></p>
   <button class="btn" id="make-btn" type="button">Créer la surprise</button>
   <div id="result">
+    <p class="ny" style="color:var(--acc);font-size:1.1rem">Bonne année 2027 🎆 Ta surprise est prête !</p>
     <a class="btn" id="wa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
     <button class="btn alt" id="copy" type="button">Copier le lien</button>
     <a class="btn alt" id="prev" target="_blank" rel="noopener">Voir comme elle le verra</a>
     <p id="lnk"></p>
   </div>
+  <a class="btn alt" id="fb" style="display:none" target="_blank" rel="noopener">Donner mon avis à Mikael</a>
 </main>
 <main id="gift">
   <div id="gate">
+    <p class="ny">Bonne année 2027 🎆</p>
     <div class="box">🎁</div>
     <h1 id="gTitle"></h1>
     <p class="sub">Prends un petit moment, c’est pour toi.</p>
@@ -86,25 +95,46 @@ const BASE=location.origin+location.pathname;
 const SHORT=BASE.includes('claude.ai');
 const BANK={
 amour:{e:['💕','❤️','💖','💗'],
-o:['{n}, il y a des personnes qui changent tout dans une vie. Toi, tu fais partie de celles-là.','{n}, si je devais choisir un seul endroit où être, ce serait près de toi.','{n}, je voulais te le dire autrement qu’avec un simple message.','{n}, tu fais partie des plus belles choses qui me soient arrivées.','{n}, ton sourire fait plus de bien que tu ne l’imagines.'],
-b:['Avec toi, même les journées difficiles deviennent légères. Tu me donnes envie d’être meilleur sans jamais me forcer.','Ta présence me rassure, ta voix m’apaise, et ton cœur me donne envie de me battre pour de grandes choses.','Merci pour ta patience, ton écoute et ta façon unique d’aimer. Je ne te le dis pas assez, alors le voici écrit.','Chaque jour à tes côtés est une raison de remercier la vie.','Je ne suis pas toujours doué avec les mots, mais mon cœur sait exactement ce qu’il ressent quand il pense à toi.'],
-c:['Je t’aime, tout simplement. 💕','Reste exactement comme tu es, c’est ça que j’aime.','Aujourd’hui et pour longtemps, je suis là.','Tu mérites tout l’amour du monde, et j’essaie de t’en donner un peu chaque jour.','Merci d’exister, et merci d’être dans ma vie.']},
+o:['{n}, il y a des personnes qui changent tout dans une vie. Toi, tu fais partie de celles-là.','{n}, si je devais choisir un seul endroit où être, ce serait près de toi.','{n}, je voulais te le dire autrement qu’avec un simple message.','{n}, tu fais partie des plus belles choses qui me soient arrivées.','{n}, ton sourire fait plus de bien que tu ne l’imagines.','{n}, chaque jour avec toi me rappelle pourquoi mon cœur est à toi.','{n}, ce message est une petite preuve de tout ce que tu représentes pour moi.'],
+b:['Avec toi, même les journées difficiles deviennent légères. Tu me donnes envie de donner le meilleur de moi.','Ta présence me rassure, ta voix m’apaise, et ton cœur me donne envie de me battre pour de grandes choses.','Merci pour ta patience, ton écoute et ta façon unique d’aimer.','Chaque jour à tes côtés est une raison de remercier la vie.','Les mots me manquent parfois, mais mon cœur sait exactement ce qu’il ressent quand il pense à toi.','Tu as transformé mon quotidien en quelque chose de doux, et je ne m’en lasse pas.','Avec toi, j’ai compris que le bonheur tient souvent à de petites choses : un regard, un rire, une main.'],
+c:['Je t’aime, tout simplement. 💕','Reste exactement comme tu es, c’est ça que j’aime.','Aujourd’hui et pour longtemps, je suis là.','Tu mérites tout l’amour du monde, et j’essaie de t’en donner un peu chaque jour.','Merci d’exister, et merci d’être dans ma vie.','Tu es mon plus beau cadeau, cette année et toutes les suivantes.','Je t’aime plus que ces mots ne pourront jamais le dire.']},
+flamme:{e:['🔥','💘','✨','💕'],
+o:['{n}, je ne sais pas comment m’y prendre, alors je vais être honnête : tu me plais.','{n}, depuis un moment, je pense à toi plus que je ne devrais.','{n}, j’ai longtemps hésité avant de t’écrire ça, mais je préfère le dire que le regretter.','{n}, ça fait un moment que ton sourire me trotte dans la tête.','{n}, il y a quelqu’un qui pense souvent à toi, et c’est moi.','{n}, j’ai préparé cette surprise parce que les mots simples ne me suffisaient pas.','{n}, je me lance : tu ne me laisses pas indifférent.'],
+b:['Ta façon d’être, de parler, de rire… tout me donne envie de mieux te connaître.','Quand je te vois, ma journée devient meilleure sans que je comprenne pourquoi.','Tu as quelque chose de rare, une douceur et une force à la fois, qui me touche.','Je ne cherche pas à te mettre la pression, je veux juste que tu saches ce que je ressens.','Chaque discussion avec toi me laisse l’envie d’en avoir une autre.','Tu as sur moi un effet que je n’arrive pas à expliquer, et j’aime ça.','J’aimerais prendre le temps de te connaître, doucement et sincèrement.'],
+c:['Voilà, c’est dit. J’espère que ça te fait sourire. 🔥','Si toi aussi tu ressens quelque chose, fais-le-moi savoir. Sinon, merci d’avoir lu jusqu’au bout.','Un café, une balade, une discussion : dis-moi quand tu veux. 💘','Pas besoin de répondre tout de suite, prends ton temps.','Je tenais à ce que tu le saches, tout simplement.','Et si on se laissait une chance de voir où ça mène ? ✨','Quelle que soit ta réponse, tu es quelqu’un de spécial pour moi.']},
 encouragement:{e:['✨','💪','🌟','🔥'],
-o:['{n}, je pense à toi et j’ai envie de te rappeler une chose : tu as plus de force en toi que tu ne le crois.','{n}, les journées lourdes ne durent jamais. Ce que tu portes en ce moment, tu vas le poser un jour, la tête haute.','{n}, tu avances, même quand tu as l’impression de faire du surplace.','{n}, je voulais juste que tu reçoives un peu de lumière aujourd’hui.','{n}, ce message est là pour te dire que quelqu’un croit en toi, vraiment.'],
-b:['Tout ce que tu as déjà traversé prouve que tu sais te relever. Cette étape ne fera pas exception.','Ne compare pas ton chapitre 3 au chapitre 20 des autres. Ton rythme est le bon.','Les efforts que personne ne voit finissent toujours par se voir. Continue, ça va payer.','Respire et fais un pas à la fois. Tu n’as pas besoin de tout avoir compris pour avancer.','Tu as le droit d’être fatigué, jamais le droit d’abandonner ton rêve. Repose-toi, puis repars.'],
-c:['Je crois en toi, et je serai là pour applaudir. 💪','Tu vas y arriver, c’est une question de temps.','Tiens bon, la suite va être belle.','Garde la tête haute, tu es plus près que tu ne le penses.','Et si tu doutes, relis ce message.']},
+o:['{n}, je pense à toi et j’ai envie de te rappeler une chose : tu as plus de force en toi que tu ne le crois.','{n}, les journées lourdes ne durent jamais. Ce que tu portes aujourd’hui, tu le poseras un jour, la tête haute.','{n}, tu avances, même quand tu as l’impression de faire du surplace.','{n}, je voulais juste que tu reçoives un peu de lumière aujourd’hui.','{n}, ce message est là pour te dire que quelqu’un croit en toi, vraiment.','{n}, si tu doutes en ce moment, c’est normal. Mais ne t’arrête pas là.','{n}, ton parcours n’est pas parfait, et c’est justement ce qui le rend admirable.'],
+b:['Tout ce que tu as déjà traversé prouve que tu sais te relever. Cette étape ne fera pas exception.','Ne compare pas ton chapitre 3 au chapitre 20 des autres. Ton rythme est le bon.','Les efforts que personne ne voit finissent toujours par se voir. Continue, ça va payer.','Respire et fais un pas à la fois. Tu n’as pas besoin de tout avoir compris pour avancer.','Tu as le droit de te reposer, jamais celui d’abandonner ton rêve. Repose-toi, puis repars.','Chaque échec t’apprend quelque chose que le succès n’aurait jamais su t’enseigner.','Ta valeur ne dépend pas d’un mauvais jour, ni d’un mauvais résultat.'],
+c:['Je crois en toi, et je serai là pour applaudir. 💪','Tu vas y arriver, c’est une question de temps.','Tiens bon, la suite va être belle.','Garde la tête haute, tu es plus près que tu ne le penses.','Et si tu doutes, relis ce message.','Les belles histoires commencent souvent après les moments difficiles.','Avance, le meilleur est devant toi. 🌟']},
 amitie:{e:['🤝','🎉','💛','😄'],
-o:['{n}, tu fais partie des rares personnes sur qui on peut compter les yeux fermés.','{n}, ce message est pour te dire que ton amitié est un vrai cadeau.','{n}, entre nous y a pas besoin de grands discours, mais aujourd’hui j’ai envie d’en faire un.','{n}, merci d’être celui ou celle qui reste, dans les bons comme dans les mauvais moments.','{n}, je voulais te surprendre pour te dire à quel point tu comptes.'],
-b:['Avec toi, les rires sont plus forts et les soucis plus petits. Peu de gens ont ce pouvoir.','Tu m’as soutenu quand j’en avais besoin, parfois sans même que je te le demande.','Ton conseil, ton humour et ta loyauté font de toi quelqu’un de précieux.','On a partagé des moments qu’on n’oubliera pas, et il y en aura encore plein d’autres.','Dans ce monde où tout va vite, avoir quelqu’un comme toi, c’est une vraie richesse.'],
-c:['Merci d’être toi. 🤝','Quoi qu’il arrive, tu m’as dans ton camp.','À nous les grandes choses, ensemble.','T’es un vrai, ne change jamais.','Quelle chance de t’avoir dans ma vie.']},
+o:['{n}, tu fais partie des rares personnes sur qui on peut compter les yeux fermés.','{n}, ce message est pour te dire que ton amitié est un vrai cadeau.','{n}, entre nous, y a pas besoin de grands discours, mais aujourd’hui j’ai envie d’en faire un.','{n}, merci d’être là dans les bons moments comme dans les mauvais.','{n}, je voulais te surprendre pour te dire à quel point tu comptes pour moi.','{n}, les vrais se comptent sur les doigts d’une main, et tu en fais partie.','{n}, c’est le genre de message qu’on n’envoie pas assez souvent, alors le voici.'],
+b:['Avec toi, les rires sont plus forts et les soucis plus petits.','Tu étais là quand j’en avais besoin, parfois sans même que je te le demande.','Ton conseil, ton humour et ta loyauté font de toi quelqu’un de précieux.','On a vécu des moments qu’on n’oubliera pas, et il y en aura encore plein d’autres.','Dans ce monde où tout va vite, avoir quelqu’un comme toi, c’est une vraie richesse.','Tu as cette façon de rendre les choses plus simples juste en étant là.','Notre amitié, c’est l’une des meilleures choses que cette vie m’ait données.'],
+c:['Merci d’être toi. 🤝','Quoi qu’il arrive, tu m’as dans ton camp.','À nous les grandes choses, ensemble.','T’es un vrai, ne change jamais.','Quelle chance de t’avoir dans ma vie.','On reste soudés, comme toujours. 💛','Je serai toujours là pour toi, c’est promis.']},
 merci:{e:['🙏','🌸','💛','✨'],
-o:['{n}, je ne te l’ai peut-être pas assez dit : merci.','{n}, il y a des gestes qui ne s’oublient pas, et les tiens en font partie.','{n}, j’ai pris un moment pour te dire quelque chose d’important : merci du fond du cœur.','{n}, sans toi, bien des choses auraient été plus difficiles pour moi.','{n}, ce message est petit, mais ma gratitude est énorme.'],
-b:['Ton aide, ton temps et ta bienveillance ont fait une vraie différence dans ma vie.','Tu as été là sans rien attendre en retour, et ça, c’est rare et précieux.','Chaque conseil, chaque coup de main, chaque sourire : je garde tout ça avec moi.','Tu as cru en moi quand j’avais du mal à y croire moi-même.','Ce que tu as fait pour moi, je ne l’oublierai jamais.'],
-c:['Que Dieu te le rende au centuple. 🙏','Merci, merci et encore merci.','Tu mérites que la vie te rende tout ce que tu donnes.','Si un jour tu as besoin de moi, je serai là.','Du fond du cœur, merci.']}
+o:['{n}, je ne te l’ai peut-être pas assez dit : merci.','{n}, il y a des gestes qui ne s’oublient pas, et les tiens en font partie.','{n}, j’ai pris un moment pour te dire quelque chose d’important : merci du fond du cœur.','{n}, sans toi, bien des choses auraient été plus difficiles pour moi.','{n}, ce message est petit, mais ma gratitude est énorme.','{n}, certaines personnes passent, d’autres marquent. Toi, tu as marqué ma vie.','{n}, aujourd’hui, je tenais à reconnaître tout ce que tu as fait pour moi.'],
+b:['Ton aide, ton temps et ta bienveillance ont fait une vraie différence dans ma vie.','Tu as été là sans rien attendre en retour, et ça, c’est rare et précieux.','Chaque conseil, chaque coup de main, chaque sourire : je garde tout ça avec moi.','Tu as cru en moi quand j’avais du mal à y croire moi-même.','Ce que tu as fait pour moi, je ne l’oublierai jamais.','Ta générosité a un effet qui dépasse ce que tu imagines.','Grâce à toi, j’ai avancé plus loin et plus sereinement.'],
+c:['Que Dieu te le rende au centuple. 🙏','Merci, merci et encore merci.','Tu mérites que la vie te rende tout ce que tu donnes.','Si un jour tu as besoin de moi, je serai là.','Du fond du cœur, merci.','Que cette nouvelle année te comble de bonheur. 🌸','Ma reconnaissance t’est acquise pour toujours.']}
+};
+const INTRO={
+amour:'Coucou {n} 💕 J’ai préparé quelque chose rien que pour toi. Ouvre ce lien et prends ton temps : ',
+flamme:'Salut {n} 🔥 J’ai un truc à te dire, mais je préfère te l’écrire autrement. Ouvre ce lien : ',
+encouragement:'Hello {n} ✨ Quelqu’un a pensé à toi aujourd’hui. Ouvre ce lien, ça va te faire du bien : ',
+amitie:'Hey {n} 🤝 Petite surprise pour toi, ouvre vite ce lien : ',
+merci:'Bonjour {n} 🌸 J’ai un message de remerciement pour toi. Ouvre ce lien quand tu as un moment : '
 };
 const CODES=[['229','Bénin +229',false],['225','Côte d’Ivoire +225',false],['228','Togo +228',false],['221','Sénégal +221',false],['33','France +33',true],['234','Nigeria +234',true],['1','USA/Canada +1',false],['','Autre (numéro complet)',false]];
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const OWNER='';
+const fwc=$('fw'),fx=fwc.getContext('2d');let FW=[],fwOn=false,fwTimer=null;
+function fwSize(){fwc.width=innerWidth;fwc.height=innerHeight}
+addEventListener('resize',fwSize);fwSize();
+const FC=['#ffc857','#ff6b6b','#7ee8fa','#b8f2a0','#f6f1e6','#d6a4ff'];
+function boom(x,y){const c=FC[Math.floor(Math.random()*FC.length)];for(let i=0;i<64;i++){const a=Math.PI*2*i/64,sp=1.4+Math.random()*3.4;FW.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,c:Math.random()<.3?'#fff':c})}if(!fwOn){fwOn=true;requestAnimationFrame(fwLoop)}}
+function fwLoop(){fx.clearRect(0,0,fwc.width,fwc.height);FW=FW.filter(p=>p.l>0);for(const p of FW){p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.l-=.011;fx.globalAlpha=Math.max(p.l,0);fx.fillStyle=p.c;fx.beginPath();fx.arc(p.x,p.y,2,0,7);fx.fill()}fx.globalAlpha=1;if(FW.length)requestAnimationFrame(fwLoop);else fwOn=false}
+function fireworks(sec){if(reduce)return;clearInterval(fwTimer);const go=()=>boom(innerWidth*(.15+Math.random()*.7),innerHeight*(.12+Math.random()*.4));let k=0;go();fwTimer=setInterval(()=>{go();if(++k>=sec/1.6)clearInterval(fwTimer)},1600)}
+function fbLink(){return 'https://wa.me/'+OWNER+'?text='+encodeURIComponent('Salut Mikael 👋 Mon avis sur ton site de surprises : ')}
+if(OWNER){const f=$('fb');f.href=fbLink();f.style.display='inline-block'}
 CODES.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c[1];$('fCode').appendChild(o)});
 let tone='amour';
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;tone=b.dataset.t;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));document.documentElement.dataset.tone=tone});
@@ -122,6 +152,7 @@ function phone0(){
   return c[0]+d;
 }
 let link='';
+$('wa').addEventListener('click',()=>fireworks(5));
 $('make-btn').addEventListener('click',()=>{
   const n=$('fTo').value.trim(),s=$('fFrom').value.trim(),num=phone();
   const err=$('err');err.textContent='';
@@ -130,11 +161,12 @@ $('make-btn').addEventListener('click',()=>{
   const sl=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   if(SHORT&&(!sl(n)||!sl(s))){err.textContent='Utilise des lettres dans les prénoms.';return}
   link=SHORT?BASE+'#for-'+sl(n)+'-from-'+sl(s)+'-'+tone:BASE+'#'+enc({n,s,t:tone,q:$('fQ').value.trim(),m:$('fM').value.trim()});
-  const text='Salut '+n+' 🎁 J’ai une surprise pour toi. Ouvre ce lien quand tu as un moment : '+link;
+  const text=INTRO[tone].replace('{n}',n)+link;
   $('wa').href='https://wa.me/'+num+'?text='+encodeURIComponent(text);
   $('prev').href=link;
   $('lnk').textContent='Numéro utilisé : +'+num+(SHORT&&($('fQ').value.trim()||$('fM').value.trim())?'. Dans l’aperçu claude.ai, la qualité et le mot perso ne passent pas dans le lien. Ils marchent sur GitHub.':'');
   $('result').style.display='flex';
+  fireworks(8);
   $('result').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
 });
 $('copy').addEventListener('click',async()=>{
@@ -150,15 +182,17 @@ function floaters(emojis){
   for(let i=0;i<14;i++)setTimeout(go,i*180);
   setInterval(go,700);
 }
+const cap=x=>x.trim().replace(/(^|[\s-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
 function showGift(o){
+  o={...o,n:cap(o.n),s:cap(o.s)};
   document.documentElement.dataset.tone=o.t;
   $('make').style.display='none';$('gift').style.display='flex';
   $('gTitle').textContent=o.s+' t’a préparé une surprise';
   const B=BANK[o.t],r=rng(JSON.stringify(o)),pick=a=>a[Math.floor(r()*a.length)];
   const lines=[pick(B.o).replace(/\{n\}/g,o.n)];
   lines.push(pick(B.b));
-  if(o.q)lines.push('Ce que j’admire chez toi : '+o.q+'.');
-  if(o.m)lines.push('Et un petit mot rien que pour toi : « '+o.m+' »');
+  if(o.q)lines.push('Il y a une chose que j’admire vraiment chez toi : '+o.q.replace(/[.!\s]+$/,'')+'.');
+  if(o.m)lines.push('J’ai aussi un petit mot rien que pour toi : « '+o.m.replace(/^[«"\s]+|[»"\s]+$/g,'')+' »');
   lines.push(pick(B.c));
   const box=$('lines');
   lines.forEach((t,i)=>{const p=document.createElement('p');p.textContent=t;if(i===0)p.className='first';box.appendChild(p)});
@@ -166,13 +200,16 @@ function showGift(o){
   const again=document.createElement('p');again.style.opacity=1;again.style.transform='none';
   const a=document.createElement('a');a.className='btn alt';a.href=BASE;a.target='_blank';a.rel='noopener';a.textContent='Créer une surprise pour quelqu’un';
   again.appendChild(a);again.className='again';
+  if(OWNER){const f=document.createElement('a');f.className='btn alt';f.style.marginLeft='.5rem';f.href=fbLink();f.target='_blank';f.rel='noopener';f.textContent='Donner mon avis à Mikael';again.appendChild(f)}
+  fireworks(8);
   $('open').addEventListener('click',()=>{
+    fireworks(30);
     $('gate').style.display='none';box.style.display='flex';floaters(B.e);
     Array.from(box.querySelectorAll('p')).forEach((p,i)=>setTimeout(()=>p.classList.add('on'),400+i*1800));
     setTimeout(()=>box.appendChild(again),400+(lines.length+1)*1800);
   },{once:true});
 }
-function decShort(h){const m=h.match(/^for-(.+)-from-(.+)-(amour|encouragement|amitie|merci)$/);if(!m)return null;const P=x=>x.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');return{n:P(m[1]),s:P(m[2]),t:m[3],q:'',m:''}}
+function decShort(h){const m=h.match(/^for-(.+)-from-(.+)-(amour|encouragement|amitie|merci|flamme)$/);if(!m)return null;const P=x=>x.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');return{n:P(m[1]),s:P(m[2]),t:m[3],q:'',m:''}}
 let shown=false;
 function route(){
   let h='';try{h=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(e){}
@@ -180,6 +217,7 @@ function route(){
   if(o&&!shown){shown=true;showGift(o)}
 }
 route();
+if(!shown)fireworks(8);
 addEventListener('hashchange',()=>{if(shown)location.reload();else route()});
 addEventListener('pageshow',route);
 </script>
