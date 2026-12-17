@@ -14,6 +14,7 @@ html[data-tone=encouragement]{--bg1:#0b4048;--bg2:#04171a;--acc:#ffc857;--muted:
 html[data-tone=amitie]{--bg1:#2d1c70;--bg2:#0d0724;--acc:#6fe3ff;--muted:#c3bdea}
 html[data-tone=flamme]{--bg1:#4a1208;--bg2:#190503;--acc:#ff8a3d;--muted:#e8c3b0}
 html[data-tone=merci]{--bg1:#11452f;--bg2:#06180f;--acc:#ffb38a;--muted:#bcdcc9}
+html[data-tone=reconfort]{--bg1:#1f3354;--bg2:#0a111f;--acc:#9ad0ff;--muted:#b9c8de}
 #fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .ny{margin:0;font-weight:800;color:var(--acc);letter-spacing:.02em}
 *{box-sizing:border-box}
@@ -44,6 +45,7 @@ input::placeholder{color:var(--muted);opacity:.7}
 #lines p.on{opacity:1;transform:none}
 #lines p.first{font-size:clamp(1.5rem,7vw,2rem);font-weight:800;line-height:1.15;color:var(--acc)}
 #lines p.sig{color:var(--acc);font-weight:800}
+#lines p.ps{font-style:italic;color:var(--muted);font-size:1rem}
 .fl{position:fixed;bottom:-3rem;z-index:0;pointer-events:none;animation:up linear forwards}
 @keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.box{animation:none}#lines p{transition:none}}
@@ -64,6 +66,7 @@ input::placeholder{color:var(--muted);opacity:.7}
       <button class="chip" type="button" data-t="amitie" aria-pressed="false">Amitié 🤝</button>
       <button class="chip" type="button" data-t="merci" aria-pressed="false">Merci 🙏</button>
       <button class="chip" type="button" data-t="flamme" aria-pressed="false">Déclaration 🔥</button>
+      <button class="chip" type="button" data-t="reconfort" aria-pressed="false">Réconfort 🫂</button>
     </div></div>
   <div><label for="fQ">Une qualité que tu admires, écrite comme si tu lui parlais (facultatif)</label><input id="fQ" maxlength="60" placeholder="ton courage, ta gentillesse…"></div>
   <div><label for="fM">Un petit mot perso (facultatif)</label><input id="fM" maxlength="120" placeholder="une phrase, écrite comme si tu lui parlais"></div>
@@ -94,6 +97,10 @@ input::placeholder{color:var(--muted);opacity:.7}
 const BASE=location.origin+location.pathname;
 const SHORT=BASE.includes('claude.ai');
 const BANK={
+reconfort:{e:['🫂','🕊️','💛','🌅'],
+o:['{n}, je sais que ces derniers temps ne sont pas faciles, et je pense très fort à toi.','{n}, je ne sais pas toujours quoi dire dans ces moments-là, mais je tenais à être là, ne serait-ce que par ces mots.','{n}, il y a des périodes où la vie pèse lourd. Si c’est ton cas en ce moment, ce message est pour toi.','{n}, tu n’as pas besoin d’aller bien pour recevoir ce message. Il est là, simplement.','{n}, quoi que tu traverses aujourd’hui, sache que quelqu’un pense à toi avec beaucoup de tendresse.','{n}, je ne peux pas effacer ce qui te pèse, mais je peux au moins t’envoyer un peu de chaleur.','{n}, même quand tout semble flou, tu comptes pour beaucoup de gens, et pour moi aussi.'],
+b:['Ce que tu vis est réel, et tu as le droit de le ressentir pleinement. Pleurer, te taire, être en colère : rien de tout ça n’est une faiblesse.','Tu n’as pas à être fort tous les jours. Certains jours, simplement tenir debout, c’est déjà une victoire.','Les tempêtes finissent toujours par passer, même quand on ne voit pas encore le ciel se dégager.','Prends le temps qu’il te faut. Personne ne t’impose un rythme pour aller mieux, ni une date pour que ça aille.','Tu as déjà surmonté des épreuves que tu pensais impossibles. Cette force-là est toujours en toi, même si elle est fatiguée.','Demander de l’aide n’est pas un échec. C’est un acte de courage, et tu en as déjà beaucoup.','Ne te juge pas trop durement. Tu fais de ton mieux avec ce que tu as aujourd’hui, et c’est suffisant.'],
+c:['Je suis avec toi, aujourd’hui et dans les jours qui viennent. 🫂','Tu as des gens autour de toi, ne l’oublie jamais.','Le jour va se lever, doucement mais sûrement. 🌅','Prends soin de toi, c’est la seule priorité en ce moment.','Appelle-moi quand tu veux, même juste pour te vider la tête.','Courage, ça va aller. Pas tout de suite peut-être, mais ça va aller. 💛','Je te serre fort dans mes pensées. 🕊️']},
 amour:{e:['💕','❤️','💖','💗'],
 o:['{n}, il y a des personnes qui changent tout dans une vie. Toi, tu fais partie de celles-là.','{n}, si je devais choisir un seul endroit où être, ce serait près de toi.','{n}, je voulais te le dire autrement qu’avec un simple message.','{n}, tu fais partie des plus belles choses qui me soient arrivées.','{n}, ton sourire fait plus de bien que tu ne l’imagines.','{n}, chaque jour avec toi me rappelle pourquoi mon cœur est à toi.','{n}, ce message est une petite preuve de tout ce que tu représentes pour moi.'],
 b:['Avec toi, même les journées difficiles deviennent légères. Tu me donnes envie de donner le meilleur de moi.','Ta présence me rassure, ta voix m’apaise, et ton cœur me donne envie de me battre pour de grandes choses.','Merci pour ta patience, ton écoute et ta façon unique d’aimer.','Chaque jour à tes côtés est une raison de remercier la vie.','Les mots me manquent parfois, mais mon cœur sait exactement ce qu’il ressent quand il pense à toi.','Tu as transformé mon quotidien en quelque chose de doux, et je ne m’en lasse pas.','Avec toi, j’ai compris que le bonheur tient souvent à de petites choses : un regard, un rire, une main.'],
@@ -115,7 +122,16 @@ o:['{n}, je ne te l’ai peut-être pas assez dit : merci.','{n}, il y a des ges
 b:['Ton aide, ton temps et ta bienveillance ont fait une vraie différence dans ma vie.','Tu as été là sans rien attendre en retour, et ça, c’est rare et précieux.','Chaque conseil, chaque coup de main, chaque sourire : je garde tout ça avec moi.','Tu as cru en moi quand j’avais du mal à y croire moi-même.','Ce que tu as fait pour moi, je ne l’oublierai jamais.','Ta générosité a un effet qui dépasse ce que tu imagines.','Grâce à toi, j’ai avancé plus loin et plus sereinement.'],
 c:['Que Dieu te le rende au centuple. 🙏','Merci, merci et encore merci.','Tu mérites que la vie te rende tout ce que tu donnes.','Si un jour tu as besoin de moi, je serai là.','Du fond du cœur, merci.','Que cette nouvelle année te comble de bonheur. 🌸','Ma reconnaissance t’est acquise pour toujours.']}
 };
+const MID={
+amour:['Je repense souvent à nos petits moments, ceux qui n’ont l’air de rien mais qui font tout. C’est là que j’ai compris que j’avais de la chance.','Tu me connais comme peu de gens me connaissent, avec mes défauts et mes silences. Et pourtant, tu restes, et ça vaut tous les mots du monde.','Quand tout s’accélère autour de moi, il me suffit de penser à toi pour retrouver le calme. Tu es mon endroit préféré.','J’aimerais pouvoir te montrer à quel point je tiens à toi. En attendant, je te le dis ici, du mieux que je peux.','Notre histoire n’a pas besoin d’être parfaite pour être belle. Elle est vraie, et c’est ce qui compte le plus pour moi.','Il y a des gestes, des regards, des mots de ta part que je garde précieusement. Ils m’accompagnent même quand tu n’es pas là.','Je rêve de beaucoup de choses pour nous : des voyages, des fous rires et des moments simples. Tant que tu es là, tout me paraît possible.'],
+flamme:['Je ne sais pas ce que tu en penses, et je n’attends rien de précis. Je voulais seulement que tu saches que quelqu’un te regarde avec beaucoup d’admiration.','Il m’arrive souvent de guetter un message de toi, un sourire, un signe. C’est drôle de voir à quel point une personne peut prendre autant de place.','Il y a chez toi une énergie qui donne envie de rester près de toi, juste pour voir où ça nous mène.','J’ai longtemps pesé le pour et le contre avant d’oser. Au final, le regret d’avoir gardé le silence aurait été bien plus lourd.','Je ne veux pas bousculer ce qu’on a sans ton accord. Je veux juste te dire la vérité, avec respect et sincérité.','Peu importe ta réponse, tu resteras quelqu’un de précieux à mes yeux. Mais j’aurais tellement envie de voir ce qu’on pourrait construire.','Chaque fois qu’on se parle, j’ai l’impression que le temps passe trop vite. Je voudrais simplement prolonger ces moments.'],
+encouragement:['Rappelle-toi pourquoi tu as commencé. Cette raison-là est toujours valable, même quand le chemin se complique et que la motivation baisse.','Les personnes qui réussissent ne sont pas celles qui ne doutent jamais, mais celles qui avancent malgré le doute. Et toi, tu avances.','Fais-toi confiance. Tu as déjà prouvé tant de fois que tu en étais capable, même quand personne ne te regardait.','Célèbre aussi les petites victoires. Elles semblent minuscules, mais ce sont elles qui construisent, jour après jour, les grandes réussites.','Entoure-toi de ceux qui te tirent vers le haut, et laisse partir ce qui te pèse. Ton énergie est précieuse, protège-la.','Ce que tu construis en ce moment demande du temps, de la patience et du courage. Tu as déjà tout ça en toi.','Ne laisse personne éteindre ta lumière. Le monde a besoin de ce que tu as à offrir, même si tu ne le vois pas encore.'],
+amitie:['Je repense à tous ces moments où on a ri jusqu’aux larmes pour des bêtises. C’est ce genre de souvenirs qui rend la vie plus belle.','Tu fais partie de ces personnes avec qui on peut être soi-même, sans filtre et sans jugement. C’est un luxe que je ne prends pas à la légère.','Dans les moments où j’ai douté, ta voix, ton message ou ta simple présence m’ont donné la force de remettre les choses à leur place.','On n’a pas toujours le temps de se voir autant qu’on le voudrait, mais la distance n’a jamais changé ce qu’on représente l’un pour l’autre.','Je te souhaite autant de bonheur que tu en donnes aux autres. Ce serait déjà énorme, parce que tu en donnes beaucoup.','Si un jour tu as besoin de quoi que ce soit, un conseil, une épaule ou une bonne dose de rigolade, tu sais où me trouver.','Les années passent, mais certaines amitiés ne bougent pas. La nôtre fait partie de celles-là, et elle rend ma vie plus douce.'],
+merci:['Souvent, on ne réalise pas à quel point un petit geste peut changer la journée de quelqu’un. Le tien a changé bien plus que ça pour moi.','Je sais que tu n’as pas agi pour recevoir des remerciements, et c’est justement ce qui rend ta bonté si précieuse.','Il y a des moments où j’ai eu besoin de quelqu’un, et tu étais là sans que j’aie à demander. Ça, je ne l’oublie pas.','Je voulais prendre le temps de l’écrire, parce qu’un simple merci lancé à la va-vite ne suffit pas toujours.','Ta bienveillance a laissé une trace dans mon parcours. Quand j’y repense, je me dis que j’ai eu de la chance de te croiser.','Je t’en suis profondément redevable, et j’espère un jour pouvoir te rendre au moins un peu de ce que tu m’as donné.','Merci pour ta patience, pour tes conseils et pour ta générosité. Ce sont des choses que l’on ne peut pas acheter, et c’est ce qui les rend inestimables.'],
+reconfort:['Si tu as besoin de parler, de te plaindre ou simplement de ne rien dire en bonne compagnie, je suis là. Tu n’as pas besoin de trouver les bons mots avec moi.','Un pas après l’autre, une journée après l’autre. Tu n’as pas à résoudre toute ta vie ce soir, juste à traverser ce moment, et c’est déjà énorme.','Tu as le droit de te reposer, de pleurer, de ralentir. Reprendre des forces fait aussi partie du chemin.','Les gens qui t’aiment le voient, même quand tu fais semblant d’aller bien. Laisse-les t’aider, laisse-toi porter un peu.','Cette période ne te définit pas. Elle fait partie de ton histoire, mais elle n’en est pas la fin, et les plus belles pages restent à écrire.','Quand tout te paraît lourd, concentre-toi sur les petites choses : un repas chaud, un peu d’air, une bonne nuit de sommeil. Ce sont de vraies victoires.','Je ne te promets pas que tout ira vite, mais je te promets que quelqu’un pensera à toi à chaque étape.']
+};
 const INTRO={
+reconfort:'Hello {n} 🫂 Je pense à toi, et j’ai préparé quelque chose pour t’apporter un peu de chaleur. Ouvre ce lien quand tu veux : ',
 amour:'Coucou {n} 💕 J’ai préparé quelque chose rien que pour toi. Ouvre ce lien et prends ton temps : ',
 flamme:'Salut {n} 🔥 J’ai un truc à te dire, mais je préfère te l’écrire autrement. Ouvre ce lien : ',
 encouragement:'Hello {n} ✨ Quelqu’un a pensé à toi aujourd’hui. Ouvre ce lien, ça va te faire du bien : ',
@@ -182,6 +198,14 @@ function floaters(emojis){
   for(let i=0;i<14;i++)setTimeout(go,i*180);
   setInterval(go,700);
 }
+const QT=['Ce que j’admire le plus chez toi : {q}.','Chez toi, une chose me marque particulièrement : {q}.','Ce que je retiens de toi, et que je trouve rare : {q}.','Si je devais te décrire en quelques mots : {q}.'];
+function tidy(t){return t.replace(/\s+/g,' ').trim()}
+function qual(q){
+  let x=tidy(q).replace(/[.!?…;]+$/,'').replace(/\bson\b/gi,'ton').replace(/\bsa\b/gi,'ta').replace(/\bses\b/gi,'tes');
+  const p=x.split(/\s*(?:,|;|\+|\/| et )\s*/).filter(Boolean).map(w=>w.charAt(0).toLowerCase()+w.slice(1));
+  return p.length>1?p.slice(0,-1).join(', ')+' et '+p[p.length-1]:(p[0]||'');
+}
+function ps(m){const t=tidy(m).replace(/^[«"\s]+|[»"\s]+$/g,'');if(!t)return '';return 'P.-S. '+t.charAt(0).toUpperCase()+t.slice(1)+(/[.!?…]$|\p{Extended_Pictographic}$/u.test(t)?'':'.')}
 const cap=x=>x.trim().replace(/(^|[\s-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
 function showGift(o){
   o={...o,n:cap(o.n),s:cap(o.s)};
@@ -191,12 +215,15 @@ function showGift(o){
   const B=BANK[o.t],r=rng(JSON.stringify(o)),pick=a=>a[Math.floor(r()*a.length)];
   const lines=[pick(B.o).replace(/\{n\}/g,o.n)];
   lines.push(pick(B.b));
-  if(o.q)lines.push('Il y a une chose que j’admire vraiment chez toi : '+o.q.replace(/[.!\s]+$/,'')+'.');
-  if(o.m)lines.push('J’ai aussi un petit mot rien que pour toi : « '+o.m.replace(/^[«"\s]+|[»"\s]+$/g,'')+' »');
+  if(MID[o.t])lines.push(pick(MID[o.t]));
+  const qt=o.q?qual(o.q):'';
+  if(qt)lines.push(pick(QT).replace('{q}',qt));
   lines.push(pick(B.c));
   const box=$('lines');
   lines.forEach((t,i)=>{const p=document.createElement('p');p.textContent=t;if(i===0)p.className='first';box.appendChild(p)});
   const sig=document.createElement('p');sig.className='sig';sig.textContent='— '+o.s;box.appendChild(sig);
+  const psT=o.m?ps(o.m):'';
+  if(psT){const q=document.createElement('p');q.className='ps';q.textContent=psT;box.appendChild(q)}
   const again=document.createElement('p');again.style.opacity=1;again.style.transform='none';
   const a=document.createElement('a');a.className='btn alt';a.href=BASE;a.target='_blank';a.rel='noopener';a.textContent='Créer une surprise pour quelqu’un';
   again.appendChild(a);again.className='again';
@@ -206,10 +233,10 @@ function showGift(o){
     fireworks(30);
     $('gate').style.display='none';box.style.display='flex';floaters(B.e);
     Array.from(box.querySelectorAll('p')).forEach((p,i)=>setTimeout(()=>p.classList.add('on'),400+i*1800));
-    setTimeout(()=>box.appendChild(again),400+(lines.length+1)*1800);
+    setTimeout(()=>box.appendChild(again),400+(lines.length+1+(psT?1:0))*1800);
   },{once:true});
 }
-function decShort(h){const m=h.match(/^for-(.+)-from-(.+)-(amour|encouragement|amitie|merci|flamme)$/);if(!m)return null;const P=x=>x.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');return{n:P(m[1]),s:P(m[2]),t:m[3],q:'',m:''}}
+function decShort(h){const m=h.match(/^for-(.+)-from-(.+)-(amour|encouragement|amitie|merci|flamme|reconfort)$/);if(!m)return null;const P=x=>x.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');return{n:P(m[1]),s:P(m[2]),t:m[3],q:'',m:''}}
 let shown=false;
 function route(){
   let h='';try{h=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(e){}
